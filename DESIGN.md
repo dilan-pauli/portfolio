@@ -1,6 +1,6 @@
 ---
 name: Dilan Pauli
-description: Long-form notes on the software I build and the engineering career behind it
+description: 'Built, then explained. Long-form write-ups of the software Dilan Pauli builds and runs, and of his engineering career.'
 colors:
   signal-green: "#005607"
   signal-green-hover: "#003d05"
