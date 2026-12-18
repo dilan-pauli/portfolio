@@ -34,4 +34,25 @@
 	--color-brand: light-dark(#005607, #75f661);
 	--color-brand-hover: light-dark(#003d05, #9cf88d);
 	--color-on-brand: light-dark(#ffffff, #0a0a0a);
+	--font-size-subtitle: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
+}
+
+strong,
+b {
+	font-weight: var(--font-weight-heading);
+}
+
+::selection {
+	background: color-mix(in srgb, var(--color-brand) 22%, transparent);
+	color: var(--color-text);
+}
+
+/* The tagline is a sentence, not a second title: one step below display. */
+.intro__subtitle {
+	margin-top: var(--spacing-3);
+	font-size: var(--font-size-subtitle);
+	font-weight: 500;
+	line-height: var(--leading-snug);
+	letter-spacing: var(--tracking-snug);
+	max-width: 30ch;
 }

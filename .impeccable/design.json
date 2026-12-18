@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T21:05:41+00:00",
+  "generatedAt": "2026-12-18T21:11:24+00:00",
   "title": "Design System: Dilan Pauli",
   "extensions": {
     "colorMeta": {
@@ -138,6 +138,18 @@
       "code": {
         "displayName": "Code",
         "purpose": "Code blocks and inline code."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Home tagline under the site title."
+      },
+      "feature-title": {
+        "displayName": "Feature Title",
+        "purpose": "Title on the home page feature card."
+      },
+      "body-prose-compact": {
+        "displayName": "Body Prose Compact",
+        "purpose": "Article body below 640px."
       }
     },
     "shadows": [
@@ -287,7 +299,7 @@
     "keyCharacteristics": [
       "Full-height frame rails with crosshair registration marks where band rules meet them.",
       "A neutral grey sheet with a single accent, Signal Green.",
-      "Inter for everything readable; JetBrains Mono only for code and uppercase labels.",
+      "Inter for everything readable; JetBrains Mono only for code and uppercase labels, never as a kicker above a title.",
       "Hierarchy carried by size, weight and tight tracking, never by novelty faces.",
       "Lifted white cards with concentric corners; flat, hairline-ruled page structure.",
       "Light and dark from one set of `light-dark()` tokens, switchable in the footer."
@@ -310,7 +322,12 @@
       },
       {
         "name": "The Mono Label Rule",
-        "body": "JetBrains Mono is for code and uppercase labels only, never body copy, headings or buttons.",
+        "body": "JetBrains Mono is for code and uppercase labels only, never body copy, headings or buttons. A label names a group of content; it never sits above a page title as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The 600 Ceiling Rule",
+        "body": "Inter loads 400, 500 and 600 only. Bold text, headings and display all top out at 600.",
         "section": "typography"
       },
       {
@@ -339,14 +356,16 @@
       "**Do** define colours with `light-dark(<light>, <dark>)` so each token carries both modes.",
       "**Do** set `--color-brand`, `--color-brand-hover` and `--color-on-brand` together whenever the signal colour changes.",
       "**Do** put every new full-width section in a `.band` with a `.frame` inside.",
-      "**Do** use the mono uppercase `.eyebrow` (0.75rem, tracking 0.08em, Muted) to label sections and meta.",
-      "**Do** keep article text in the 680px column at 1.125rem with line-height 1.75.",
+      "**Do** use the mono uppercase `.eyebrow` (0.75rem, tracking 0.08em, Muted) to label meta fields and footer or rail groups.",
+      "**Do** keep article text in the 680px column at 1.125rem with line-height 1.75, stepping to 1.0625rem and 1.7 below 640px.",
       "**Do** keep card and media radii concentric (18px card, 12px media, 6px padding)."
     ],
     "donts": [
       "**Don't** add a second accent colour or coloured section backgrounds; Signal Green is the only hue.",
       "**Don't** replace Inter with a display sans such as Bebas or Anton; headings rely on weight and size.",
       "**Don't** use JetBrains Mono for body copy, headings or buttons.",
+      "**Don't** put an eyebrow or kicker label above a page title; the title's lead line carries any context.",
+      "**Don't** set type below 0.75rem or heavier than 600.",
       "**Don't** break the frame or let content cross the rails.",
       "**Don't** collapse the article rails on desktop.",
       "**Don't** add shadows to bands, the header or the reading column; only cards and floating panels lift.",

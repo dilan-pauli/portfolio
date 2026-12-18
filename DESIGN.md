@@ -34,6 +34,18 @@ typography:
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.035em"
+  subtitle:
+    fontFamily: "Inter, sans-serif"
+    fontSize: "clamp(1.5rem, 1.15rem + 1.4vw, 2rem)"
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  feature-title:
+    fontFamily: "Inter, sans-serif"
+    fontSize: "clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem)"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.035em"
   headline:
     fontFamily: "Inter, sans-serif"
     fontSize: "1.5rem"
@@ -51,6 +63,11 @@ typography:
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.75
+  body-prose-compact:
+    fontFamily: "Inter, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.7
   body:
     fontFamily: "Inter, sans-serif"
     fontSize: "1rem"
@@ -142,7 +159,7 @@ The reading view is the most deliberate part of the drawing: a meta rail, a 680p
 **Key Characteristics:**
 - Full-height frame rails with crosshair registration marks where band rules meet them.
 - A neutral grey sheet with a single accent, Signal Green.
-- Inter for everything readable; JetBrains Mono only for code and uppercase labels.
+- Inter for everything readable; JetBrains Mono only for code and uppercase labels, never as a kicker above a title.
 - Hierarchy carried by size, weight and tight tracking, never by novelty faces.
 - Lifted white cards with concentric corners; flat, hairline-ruled page structure.
 - Light and dark from one set of `light-dark()` tokens, switchable in the footer.
@@ -169,23 +186,27 @@ A drafting palette: neutral greys from canvas to ink, plus one signal colour tha
 
 ## Typography
 
-**Body Font:** Inter (fallback sans-serif), loaded through Astro's font pipeline as `--font-body` and reused for headings via `--font-heading`. A neutral, highly legible grotesque that disappears behind the writing.
+**Body Font:** Inter (fallback sans-serif; weights 400, 500, 600), loaded through Astro's font pipeline as `--font-body` and reused for headings via `--font-heading`. A neutral, highly legible grotesque that disappears behind the writing.
 
 **Label/Mono Font:** JetBrains Mono (fallback monospace) as `--font-mono`, for code and for the small uppercase labels that name parts of the sheet.
 
 ### Hierarchy
-- **Display** (600, clamp 2.25rem to 3.5rem, line-height 1.05, tracking -0.035em, max 22ch): page titles and the home intro, where the site title pairs with the tagline set as a muted second line.
+- **Display** (600, clamp 2.25rem to 3.5rem, line-height 1.05, tracking -0.035em, max 22ch): page titles and the site title in the home intro. Always the first line of an intro; nothing sits above it.
+- **Subtitle** (500, clamp 1.5rem to 2rem, line-height 1.3, tracking -0.02em, max 30ch, Muted): the home tagline under the site title, one clear step below Display so the name leads.
+- **Feature Title** (600, clamp 1.75rem to 2.5rem, line-height 1.1, tracking -0.035em): the title on the home page's single feature card.
 - **Headline** (600, 1.5rem, line-height 1.3, tracking -0.02em): h2 inside articles; prose h1 steps up to 2rem, h3 to 1.25rem.
 - **Title** (600, 1.125rem, line-height 1.3, tracking -0.02em): post card and list titles, which underline on hover.
-- **Body Prose** (400, 1.125rem, line-height 1.75, 680px column): article and page body.
+- **Body Prose** (400, 1.125rem, line-height 1.75, 680px column, about 75 characters a line): article and page body. Below 640px it steps to **Body Prose Compact** (1.0625rem, line-height 1.7).
 - **Body** (400, 1rem, line-height 1.5): interface copy; excerpts and meta step down to 0.875rem and 0.8125rem.
-- **Label** (JetBrains Mono 500, 0.75rem, line-height 1.3, tracking 0.08em, uppercase, Muted): eyebrows, section names, the article meta rail.
+- **Label** (JetBrains Mono 500, 0.75rem, line-height 1.3, tracking 0.08em, uppercase, Muted): footer column names, the article meta rail, the table of contents heading, the search shortcut hint and search result collection names. The smallest type on the site; nothing goes below 0.75rem.
 - **Code** (JetBrains Mono 400, 0.875rem, line-height 1.7): code blocks; inline code is 0.85em of its surroundings.
 
 ### Named Rules
 **The Weight, Not Face, Rule.** Hierarchy comes from size, weight (400 body, 600 headings and display) and tight tracking. Do not introduce a display face for headings.
 
-**The Mono Label Rule.** JetBrains Mono is for code and uppercase labels only, never body copy, headings or buttons.
+**The Mono Label Rule.** JetBrains Mono is for code and uppercase labels only, never body copy, headings or buttons. A label names a group of content; it never sits above a page title as a kicker.
+
+**The 600 Ceiling Rule.** Inter loads 400, 500 and 600 only. Bold text, headings and display all top out at 600.
 
 ## Layout
 
@@ -260,14 +281,16 @@ Tags, title, excerpt and featured image above a three-column body: the meta rail
 - **Do** define colours with `light-dark(<light>, <dark>)` so each token carries both modes.
 - **Do** set `--color-brand`, `--color-brand-hover` and `--color-on-brand` together whenever the signal colour changes.
 - **Do** put every new full-width section in a `.band` with a `.frame` inside.
-- **Do** use the mono uppercase `.eyebrow` (0.75rem, tracking 0.08em, Muted) to label sections and meta.
-- **Do** keep article text in the 680px column at 1.125rem with line-height 1.75.
+- **Do** use the mono uppercase `.eyebrow` (0.75rem, tracking 0.08em, Muted) to label meta fields and footer or rail groups.
+- **Do** keep article text in the 680px column at 1.125rem with line-height 1.75, stepping to 1.0625rem and 1.7 below 640px.
 - **Do** keep card and media radii concentric (18px card, 12px media, 6px padding).
 
 ### Don't:
 - **Don't** add a second accent colour or coloured section backgrounds; Signal Green is the only hue.
 - **Don't** replace Inter with a display sans such as Bebas or Anton; headings rely on weight and size.
 - **Don't** use JetBrains Mono for body copy, headings or buttons.
+- **Don't** put an eyebrow or kicker label above a page title; the title's lead line carries any context.
+- **Don't** set type below 0.75rem or heavier than 600.
 - **Don't** break the frame or let content cross the rails.
 - **Don't** collapse the article rails on desktop.
 - **Don't** add shadows to bands, the header or the reading column; only cards and floating panels lift.
