@@ -93,18 +93,40 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 
 	{
 		posts.length === 0 ? (
-			<section class="band section">
-				<div class="frame">
-					<div class="empty-state">
-						<h2 class="empty-state__title">No posts yet</h2>
-						<p class="empty-state__text">
-							Create your first post in the admin panel.
+			<section class="band section" aria-labelledby="home-empty-title">
+				<div class="frame home-empty">
+					<div class="home-empty__head">
+						<h2 id="home-empty-title" class="home-empty__title">
+							No posts yet
+						</h2>
+						<p class="home-empty__text">
+							This is where I publish write-ups of my GitHub projects and
+							notes from my engineering career. Follow the{" "}
+							<a href="/rss.xml" type="application/rss+xml">RSS feed</a> to
+							get the first one.
 						</p>
-						<div class="empty-state__actions">
-							<a href="/_emdash/admin/content/posts/new" class="btn">
-								Create a post
-							</a>
+					</div>
+					<dl class="home-empty__topics">
+						<div class="home-empty__topic">
+							<dt class="eyebrow">Projects</dt>
+							<dd>
+								How the systems in my repositories were built, the
+								trade-offs, and what I would change.
+							</dd>
 						</div>
+						<div class="home-empty__topic">
+							<dt class="eyebrow">Career</dt>
+							<dd>
+								Roles, leadership and lessons from industrial and
+								enterprise software.
+							</dd>
+						</div>
+					</dl>
+					<div class="home-empty__actions">
+						<a href="/pages/about" class="btn">About me</a>
+						<a href="https://github.com/dilan-pauli" class="btn btn--ghost">
+							GitHub
+						</a>
 					</div>
 				</div>
 			</section>
@@ -189,5 +211,52 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 			justify-self: start;
 			margin-block-end: 0;
 		}
+	}
+
+	.home-empty {
+		display: grid;
+		gap: var(--spacing-6);
+		justify-items: start;
+	}
+
+	.home-empty__title {
+		font-size: var(--font-size-2xl);
+	}
+
+	.home-empty__head {
+		display: grid;
+		gap: var(--spacing-3);
+	}
+
+	.home-empty__text {
+		max-width: 60ch;
+		font-size: var(--font-size-lg);
+		color: var(--color-text-secondary);
+	}
+
+	.home-empty__topics {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: var(--spacing-4) var(--spacing-8);
+		width: 100%;
+		max-width: 52rem;
+		margin-block: var(--spacing-2);
+	}
+
+	.home-empty__topic {
+		display: grid;
+		gap: var(--spacing-2);
+		padding-block-start: var(--spacing-4);
+		border-block-start: 1px solid var(--color-border);
+	}
+
+	.home-empty__topic dd {
+		color: var(--color-text-secondary);
+	}
+
+	.home-empty__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-3);
 	}
 </style>
