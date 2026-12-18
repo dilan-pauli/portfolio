@@ -5,9 +5,11 @@ import { defineConfig, fontProviders } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
 import { Features } from "lightningcss";
+import atproto from "@emdash-cms/plugin-atproto";
+import { DATA_DIR, DATABASE_FILE } from "./data-paths.mjs";
 
 // SQLite does not create missing parent directories.
-mkdirSync("./data", { recursive: true });
+mkdirSync(DATA_DIR, { recursive: true });
 
 export default defineConfig({
 	site: "https://dilanpauli.com",
@@ -39,11 +41,12 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
-			database: sqlite({ url: "file:./data/emdash.db" }),
+			database: sqlite({ url: `file:${DATABASE_FILE}` }),
 			storage: local({
-				directory: "./data/uploads",
+				directory: `${DATA_DIR}/uploads`,
 				baseUrl: "/_emdash/api/media/file",
 			}),
+			plugins: [atproto],
 		}),
 	],
 	fonts: [

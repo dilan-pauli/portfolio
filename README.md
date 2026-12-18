@@ -18,6 +18,24 @@ Categories: **Projects** (write-ups of GitHub repos) and **Career**.
 SQLite is deliberate: EmDash's full-text search needs SQLite FTS5 and is not available on
 PostgreSQL.
 
+## standard.site and Bluesky
+
+`@emdash-cms/plugin-atproto` publishes each post to the AT Protocol as a
+[standard.site](https://standard.site) document, and cross-posts it to Bluesky. Setup, once the
+site is live:
+
+1. Create a Bluesky app password (Settings → Privacy and security → App passwords). Do not use the
+   account password.
+2. In the admin, open **AT Protocol** and fill in: AT Protocol Handle, App Password, PDS Host
+   `bsky.social`, Site URL `https://dilanpauli.com`, Site Name `Dilan Pauli`, and `posts` under
+   Collections to syndicate. Leave **Cross-post to Bluesky** on, then **Save Settings**.
+3. Press **Test Connection**, then **Sync Publication**. This creates the publication record.
+4. Check `https://dilanpauli.com/.well-known/site.standard.publication` returns its `at://` URI;
+   standard.site uses it to verify the domain. It returns 404 until step 3 has run.
+
+Publishing a post then creates its document record and a Bluesky post; unpublishing or deleting
+removes the record.
+
 ## Local development
 
 ```bash
