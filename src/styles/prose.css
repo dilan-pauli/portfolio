@@ -209,6 +209,8 @@
 	padding: 1rem 1.25rem !important;
 	border-radius: var(--radius-lg) !important;
 	background: var(--color-fill) !important;
+	font-size: var(--font-size-sm);
+	line-height: 1.6;
 }
 
 .prose .emdash-code-filename + pre {
@@ -219,7 +221,6 @@
 	color: var(--color-text) !important;
 	font-family: var(--font-mono) !important;
 	font-size: var(--font-size-sm) !important;
-	line-height: 1.7;
 }
 
 .prose .emdash-code-filename {

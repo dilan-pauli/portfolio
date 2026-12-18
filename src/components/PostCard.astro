@@ -403,7 +403,9 @@ const sizes = {
 		font-size: var(--font-size-xl);
 	}
 
+	/* Inter averages ~1.25 characters per ch: 60ch keeps lines near 75 */
 	.post--row .post__excerpt {
+		max-width: 60ch;
 		font-size: var(--font-size-base);
 	}
 

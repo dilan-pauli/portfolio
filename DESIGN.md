@@ -83,7 +83,7 @@ typography:
     fontFamily: "JetBrains Mono, monospace"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.6
 rounded:
   sm: "6px"
   base: "8px"
@@ -199,7 +199,7 @@ A drafting palette: neutral greys from canvas to ink, plus one signal colour tha
 - **Body Prose** (400, 1.125rem, line-height 1.75, 680px column, about 75 characters a line): article and page body. Below 640px it steps to **Body Prose Compact** (1.0625rem, line-height 1.7).
 - **Body** (400, 1rem, line-height 1.5): interface copy; excerpts and meta step down to 0.875rem and 0.8125rem.
 - **Label** (JetBrains Mono 500, 0.75rem, line-height 1.3, tracking 0.08em, uppercase, Muted): footer column names, the article meta rail, the table of contents heading, the search shortcut hint and search result collection names. The smallest type on the site; nothing goes below 0.75rem.
-- **Code** (JetBrains Mono 400, 0.875rem, line-height 1.7): code blocks; inline code is 0.85em of its surroundings.
+- **Code** (JetBrains Mono 400, 0.875rem, line-height 1.6, ligatures off): code blocks; inline code is 0.85em of its surroundings. Ligatures stay off so `=>` and `!=` read exactly as typed. Lists of excerpts cap at 60ch, about 75 characters of Inter.
 
 ### Named Rules
 **The Weight, Not Face, Rule.** Hierarchy comes from size, weight (400 body, 600 headings and display) and tight tracking. Do not introduce a display face for headings.
