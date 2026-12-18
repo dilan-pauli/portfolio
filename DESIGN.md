@@ -36,12 +36,6 @@ typography:
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.035em"
-  subtitle:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "clamp(1.5rem, 1.15rem + 1.4vw, 2rem)"
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: "-0.02em"
   feature-title:
     fontFamily: "Inter, sans-serif"
     fontSize: "clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem)"
@@ -195,7 +189,7 @@ A drafting palette: neutral greys from canvas to ink, plus one signal colour tha
 
 ### Hierarchy
 - **Display** (600, clamp 2.25rem to 3.5rem, line-height 1.05, tracking -0.035em, max 22ch): page titles and the site title in the home intro. Always the first line of an intro; nothing sits above it.
-- **Subtitle** (500, clamp 1.5rem to 2rem, line-height 1.3, tracking -0.02em, max 30ch, Muted): the home tagline under the site title, one clear step below Display so the name leads.
+The home page's Display headline is the site tagline, not the site name: the header brand already names the site, so the name appears once at the top of every page. The headline wraps at 24ch with line-height 1.1.
 - **Feature Title** (600, clamp 1.75rem to 2.5rem, line-height 1.1, tracking -0.035em): the title on the home page's single feature card.
 - **Headline** (600, 1.5rem, line-height 1.3, tracking -0.02em): h2 inside articles; prose h1 steps up to 2rem, h3 to 1.25rem.
 - **Title** (600, 1.125rem, line-height 1.3, tracking -0.02em): post card and list titles, which underline on hover.
@@ -259,7 +253,7 @@ Quiet pills that only shout in Signal Green.
 Tag labels drawn like part callouts: Surface fill, inset 1px Rule outline, full pill, 2px 10px padding, 0.8125rem weight 500 Ink Secondary, truncated with an ellipsis. Hover darkens text to Ink and the outline to Rule Strong.
 
 ### Cards (Post Card)
-The objects laid on the sheet. Three variants share anatomy (media, meta, title, excerpt, footer with tags and byline):
+The objects laid on the sheet. Three variants share anatomy (media, meta, title, excerpt, footer with tags). Cards carry no byline: every post has the same author, so the name appears once per article, in its meta rail:
 - **Card:** Surface, 18px radius, 6px inset padding, Card shadow; media 16:10 with 12px radius. Hover lifts to Card Hover, underlines the title and scales the image to 1.03 over 500ms.
 - **Feature:** a split card (1.2fr media at 4:3, 1fr text) used once on the home page for the newest post.
 - **Row:** a horizontal list entry for the posts archive, with the thumbnail on the end side.
@@ -269,7 +263,7 @@ Most posts will have no featured image, so a post without one gets no media slot
 Meta is 0.8125rem Muted with tabular numbers and trailing dot separators; excerpts clamp to two lines unless the card has no image.
 
 ### Title Block
-The home intro's corner carries a drawing title block instead of a loose button: square cells ruled with 1px Rule Strong (square because it belongs to the sheet, not to the objects on it), each a Mono label over a 0.875rem weight-500 value. **Rev** shows the short commit hash of the running build in JetBrains Mono, linked to that commit on GitHub; it comes from the `GIT_SHA` build argument and is left out when the build has none, as in local dev. **Feed** links the RSS feed. Values underline on hover. Below 720px the block drops under the tagline, start-aligned. Add a cell only for a fact the build or site can state truthfully; never decorative metadata.
+The home intro's corner carries a drawing title block instead of a loose button: square cells ruled with 1px Rule Strong (square because it belongs to the sheet, not to the objects on it), each a Mono label over a 0.875rem weight-500 value. **Rev** shows the short commit hash of the running build in JetBrains Mono, linked to that commit on GitHub; it comes from the `GIT_SHA` build argument and is left out when the build has none, as in local dev. **Feed** links the RSS feed. Values underline on hover. Below 720px the block drops under the headline, start-aligned. Add a cell only for a fact the build or site can state truthfully; never decorative metadata.
 
 ### Navigation
 Header nav links are 0.875rem weight 500 pills in Ink Secondary; hover adds a Fill background, and the current page becomes a Surface pill with a Rule outline and hairline shadow. The brand shows the uploaded logo (32px tall) or a 1.75rem Signal Green monogram tile with the site title beside it.

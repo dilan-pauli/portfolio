@@ -139,10 +139,6 @@
         "displayName": "Code",
         "purpose": "Code blocks and inline code."
       },
-      "subtitle": {
-        "displayName": "Subtitle",
-        "purpose": "Home tagline under the site title."
-      },
       "feature-title": {
         "displayName": "Feature Title",
         "purpose": "Title on the home page feature card."

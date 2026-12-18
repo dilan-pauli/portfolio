@@ -37,7 +37,6 @@
 	/* Text input edges: 3:1 against the canvas and surface (WCAG 1.4.11) */
 	--color-control-border: light-dark(#8f8f8f, #666666);
 	--color-control-border-hover: var(--color-muted);
-	--font-size-subtitle: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
 }
 
 /* Chrome < 123 and Safari < 17.5 drop light-dark() declarations; keep the light values. */
@@ -65,14 +64,4 @@ b {
 ::selection {
 	background: color-mix(in srgb, var(--color-brand) 22%, transparent);
 	color: var(--color-text);
-}
-
-/* The tagline is a sentence, not a second title: one step below display. */
-.intro__subtitle {
-	margin-top: var(--spacing-3);
-	font-size: var(--font-size-subtitle);
-	font-weight: 500;
-	line-height: var(--leading-snug);
-	letter-spacing: var(--tracking-snug);
-	max-width: 30ch;
 }

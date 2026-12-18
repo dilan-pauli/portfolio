@@ -1,7 +1,6 @@
 ---
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
-import Byline from "./Byline.astro";
 import { formatDate } from "../utils/locale";
 import { formatReadingTime, getReadingTime } from "../utils/reading-time";
 
@@ -29,7 +28,6 @@ const titleId = `post-${variant}-${post.id}`;
 const title = post.data.title || "Untitled";
 const publishedAt = post.data.publishedAt ?? null;
 const readingTime = formatReadingTime(getReadingTime(post.data.content));
-const bylines = post.data.bylines ?? [];
 const visibleTags = tags.slice(0, variant === "card" ? 2 : 3);
 
 const sizes = {
@@ -101,24 +99,17 @@ const sizes = {
 			}
 		</a>
 		{
-			(bylines.length > 0 || visibleTags.length > 0) && (
+			visibleTags.length > 0 && (
 				<div class="post__footer">
-					<Byline
-						bylines={bylines}
-						max={variant === "card" ? 1 : 2}
-						size={variant === "feature" ? "sm" : "xs"}
-					/>
-					{visibleTags.length > 0 && (
-						<ul class="chips post__tags" aria-label="Tags">
-							{visibleTags.map((tag) => (
-								<li>
-									<a href={`/tag/${tag.slug}`} class="chip">
-										{tag.label}
-									</a>
-								</li>
-							))}
-						</ul>
-					)}
+					<ul class="chips post__tags" aria-label="Tags">
+						{visibleTags.map((tag) => (
+							<li>
+								<a href={`/tag/${tag.slug}`} class="chip">
+									{tag.label}
+								</a>
+							</li>
+						))}
+					</ul>
 				</div>
 			)
 		}
@@ -283,11 +274,7 @@ const sizes = {
 		padding: var(--spacing-4) var(--spacing-3) var(--spacing-4);
 	}
 
-	/* Stacked, so footers line up across a row whatever their content */
 	.post--card .post__footer {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--spacing-3);
 		padding: 0 var(--spacing-3) var(--spacing-3);
 	}
 
@@ -374,7 +361,6 @@ const sizes = {
 
 	/* Row: archive list item with an end-side thumbnail */
 	.post--row {
-		--avatar-ring: var(--color-bg);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) clamp(7.5rem, 24%, 15rem);
 		align-items: start;
@@ -411,11 +397,6 @@ const sizes = {
 
 	.post--row:has(.post__link:hover) .post__title {
 		text-decoration-color: currentColor;
-	}
-
-	.post--row .post__footer {
-		justify-content: flex-start;
-		column-gap: var(--spacing-4);
 	}
 
 	.post--feature.post--text {

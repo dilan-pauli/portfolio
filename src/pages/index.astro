@@ -33,7 +33,6 @@ const [featuredPost, ...gridPosts] = visiblePosts;
 
 // Single batched query for tags across the featured post + grid posts.
 // Avoids the N+1 pattern of calling getEntryTerms() per entry.
-// Bylines are already hydrated on entry.data.bylines by getEmDashCollection.
 const tagEntryIds = [
 	...(featuredPost ? [featuredPost.data.id] : []),
 	...gridPosts.map((p) => p.data.id),
@@ -59,10 +58,9 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 <Base title={siteTitle} description={siteTagline}>
 	<header class="band intro">
 		<div class="frame home-intro">
-			<div>
-				<h1 class="intro__title">{siteTitle}</h1>
-				{siteTagline && <p class="intro__subtitle">{siteTagline}</p>}
-			</div>
+			<h1 class="intro__title home-intro__headline">
+				{siteTagline || siteTitle}
+			</h1>
 			<dl class="title-block">
 				{
 					revision && (
@@ -213,6 +211,12 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: end;
 		gap: var(--spacing-6) var(--spacing-8);
+	}
+
+	/* The header already names the site; the home headline says what it is about */
+	.home-intro__headline {
+		max-width: 24ch;
+		line-height: var(--leading-tight);
 	}
 
 	/* A drawing's title block: ruled cells in the sheet's corner, square like the frame */
