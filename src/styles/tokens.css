@@ -128,8 +128,6 @@
 		--transition-base: 250ms var(--ease-out);
 
 		/* Avatars */
-		--avatar-size-xs: 20px; /* card and row bylines */
-		--avatar-size-sm: 24px; /* featured post bylines */
 		--avatar-size-md: 32px; /* post header bylines */
 		--avatar-size-lg: 40px; /* post meta rail */
 

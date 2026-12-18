@@ -50,8 +50,8 @@ A blog with posts, pages, categories, tags, full-text search, and RSS. Designed 
 
 | Page        | Path               | What it shows                                                                                                                  |
 | ----------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Home        | `/`                | Site title and tagline, featured card for the newest post, latest posts grid                                                     |
-| All posts   | `/posts`           | Post rows with thumbnails, excerpts, bylines, and tag chips; cursor pagination                                                 |
+| Home        | `/`                | Tagline as the headline, title block (build revision, RSS), featured card for the newest post, latest posts grid               |
+| All posts   | `/posts`           | Post rows with thumbnails (when a post has one), excerpts, and tag chips; cursor pagination                                    |
 | Post detail | `/posts/[slug]`    | Tags, title, excerpt, featured image, then a three-column reading view: meta rail, body, table of contents and sidebar widgets |
 | Search      | `/search`          | Full-text search over posts; matching title terms are highlighted                                                              |
 | Page        | `/pages/[slug]`    | Static page content (Portable Text)                                                                                            |
@@ -64,9 +64,9 @@ A blog with posts, pages, categories, tags, full-text search, and RSS. Designed 
 - `posts` collection: `title`, `featured_image`, `content` (Portable Text), `excerpt` (text).
 - `pages` collection: `title`, `content` (Portable Text). Used for `/about` etc.
 - Taxonomies: `category`, `tag`.
-- Single `primary` menu (Home, About, Posts by default).
+- Single `primary` menu (Home, Posts, About, GitHub).
 
-Site settings have `title` and `tagline`. The title renders in the header, the home page intro, and the footer; the tagline renders under the title in the home page intro and in the footer.
+Site settings have `title` and `tagline`. The title renders in the header and the footer; the tagline is the home page headline and also renders in the footer. Post cards carry no bylines: every post has the same author, named once in the article's meta rail.
 
 ## Visual character
 
@@ -74,7 +74,7 @@ The palette is neutral: an off-white canvas (`--color-bg`), white surfaces (`--c
 
 Every page sits in a frame: two hairline rails run the full height of the page, and each full-width section (`.band`) is ruled off with a hairline that meets the rails at a small crosshair. Cards are white with a 1px ring and a soft shadow, and their images are inset so the corners stay concentric (`--radius-xl` card = `--radius-lg` image + `--card-padding`).
 
-Type is **Inter** on `--font-body` for everything, with weight and size carrying the hierarchy. **JetBrains Mono** on `--font-mono` sets code and the small uppercase labels (`.eyebrow`) used for section names and meta. Page titles use `--font-size-display` with tight tracking; the home intro pairs the site title with the tagline as a muted second line.
+Type is **Inter** on `--font-body` for everything, with weight and size carrying the hierarchy. **JetBrains Mono** on `--font-mono` sets code and the small uppercase labels (`.eyebrow`) used for section names and meta. Page titles use `--font-size-display` with tight tracking; on the home page that title is the tagline, because the header already names the site.
 
 The article layout is the standout feature: a meta rail (authors, date, reading time), a 680px body column, and a rail with the table of contents and sidebar widgets. Below 1100px it collapses to one column, the table of contents is hidden, and the widgets move under the article. Don't flatten it on desktop -- the layout signals "this is something to read".
 
@@ -101,7 +101,7 @@ CSS variables worth knowing (see `tokens.css` for the full list):
 - `--wide-width` (1200px) -- the frame, rails included
 - `--frame-margin` / `--frame-padding` -- space outside and inside the rails
 - `--meta-col-width` (180px) / `--gutter-width` (200px) -- the article rails
-- `--avatar-size-{xs,sm,md,lg}` -- byline avatar sizes
+- `--avatar-size-{md,lg}` -- byline avatar sizes
 
 ## What not to do
 

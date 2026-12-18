@@ -7,7 +7,7 @@ interface Props {
 	layout?: "inline" | "list";
 	/** How many names the inline layout spells out before collapsing the rest into "+N" */
 	max?: number;
-	size?: "xs" | "sm" | "md" | "lg";
+	size?: "md" | "lg";
 	class?: string;
 }
 
@@ -15,7 +15,7 @@ const {
 	bylines,
 	layout = "inline",
 	max = 1,
-	size = layout === "list" ? "lg" : "xs",
+	size = layout === "list" ? "lg" : "md",
 	class: className,
 } = Astro.props;
 
@@ -121,15 +121,6 @@ const hidden = people.slice(max).map((person) => person.name);
 }
 
 <style>
-	.byline,
-	.byline-list {
-		--avatar-size: var(--avatar-size-xs);
-	}
-
-	.byline--sm {
-		--avatar-size: var(--avatar-size-sm);
-	}
-
 	.byline--md {
 		--avatar-size: var(--avatar-size-md);
 		gap: var(--spacing-3);

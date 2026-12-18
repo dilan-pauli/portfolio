@@ -6,15 +6,26 @@ import { DATABASE_FILE } from "../../../data-paths.mjs";
 // The atproto plugin stores the URI but only exposes it on an admin-only
 // route, and EmDash has no public options reader, so read the row directly.
 const OPTION_NAME = "plugin:atproto:state:publicationUri";
+const CACHE_MS = 5 * 60 * 1000;
+
+let cached: { uri: string; expires: number } | undefined;
 
 function readPublicationUri(): string | null {
+	if (cached && cached.expires > Date.now()) return cached.uri;
 	let db: DatabaseSync | undefined;
 	try {
 		db = new DatabaseSync(DATABASE_FILE, { readOnly: true });
 		const row = db.prepare("SELECT value FROM options WHERE name = ?").get(OPTION_NAME);
-		const value = row ? JSON.parse(String(row.value)) : null;
-		return typeof value === "string" && value.startsWith("at://") ? value : null;
-	} catch {
+		if (!row) return null;
+		const value: unknown = JSON.parse(String(row.value));
+		if (typeof value !== "string" || !value.startsWith("at://")) {
+			console.error(`[site.standard] ${OPTION_NAME} is not an AT-URI:`, value);
+			return null;
+		}
+		cached = { uri: value, expires: Date.now() + CACHE_MS };
+		return value;
+	} catch (error) {
+		console.error("[site.standard] could not read the publication URI:", error);
 		return null;
 	} finally {
 		db?.close();

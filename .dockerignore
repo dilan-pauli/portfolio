@@ -5,8 +5,6 @@ node_modules
 dist
 .astro
 data
-.wrangler
-.cloudflare
 .agents
 .claude
 .cursor

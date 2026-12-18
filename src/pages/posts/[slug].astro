@@ -30,8 +30,7 @@ if (!post) {
 	return Astro.rewrite("/404");
 }
 
-// Get featured image URL for OG fallback
-// The image may have src (external) or meta.storageKey (local)
+// Image fields carry either src (external) or meta.storageKey (local media)
 function getImageUrl(img: unknown): string | undefined {
 	if (!img || typeof img !== "object") return undefined;
 	const image = img as Record<string, unknown>;
@@ -62,14 +61,10 @@ const seo = getSeoMeta(post, {
 	defaultOgImage: featuredImageUrl,
 });
 
-// Bylines are already hydrated by getEmDashEntry
 const bylines = post.data.bylines ?? [];
 
-// Get reading time
 const readingTime = getReadingTime(post.data.content);
 
-// This post's tags are already hydrated onto the entry by getEmDashEntry —
-// no extra query needed.
 const tags = post.data.terms?.tag ?? [];
 
 // Fetch a few extra recent posts in case the current post is among them.

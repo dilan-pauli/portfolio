@@ -64,3 +64,11 @@ docker run --init -p 4321:4321 -v "$PWD/data:/app/data" -e EMDASH_SITE_URL=http:
 ```
 
 Deploying a new version means bumping the image digest in `server-nixos`.
+
+## First deploy
+
+On an empty database, `/_emdash/admin` opens the setup wizard to whoever reaches it first, and
+that person becomes the admin. Keep the site unreachable to others until you have finished setup:
+the Cloudflare redirect rule for `dilanpauli.com` stays on with an exception for your own IP, then
+open `https://dilanpauli.com/_emdash/admin`, register your passkey, and only then remove the rule.
+Passkeys are bound to the hostname, so set up on `dilanpauli.com`, not on a local address.

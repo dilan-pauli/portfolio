@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, fontProviders, sessionDrivers } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
 import { Features } from "lightningcss";
@@ -17,10 +17,22 @@ export default defineConfig({
 	adapter: node({
 		mode: "standalone",
 	}),
+	// The adapter's default store is under node_modules, which is read-only in
+	// the image and would be lost on every redeploy.
+	// URLs from the previous static portfolio.
+	redirects: {
+		"/about": "/pages/about",
+		"/work": "/posts",
+		"/work/identity": "/pages/about",
+		"/work/ipfusion": "/pages/about",
+		"/work/rayhawk": "/pages/about",
+	},
+	session: {
+		driver: sessionDrivers.fsLite({ base: `${DATA_DIR}/sessions` }),
+	},
 	security: {
 		allowedDomains: [
 			{ hostname: "dilanpauli.com", protocol: "https" },
-			{ hostname: "dilanpauli.com", protocol: "http" },
 		],
 	},
 	image: {

@@ -9,8 +9,7 @@ import PostCard from "../components/PostCard.astro";
 import { getRevision } from "../utils/build-info";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
-// Limit to what we render (1 featured + 6 grid). The DB does the slicing
-// instead of fetching every post and discarding the tail in JS.
+// 1 featured + 6 in the grid
 const POSTS_PER_PAGE = 7;
 
 const [{ entries: posts, cacheHint }, settings] = await Promise.all([
@@ -31,8 +30,6 @@ const hasMorePosts = posts.length > POSTS_PER_PAGE;
 
 const [featuredPost, ...gridPosts] = visiblePosts;
 
-// Single batched query for tags across the featured post + grid posts.
-// Avoids the N+1 pattern of calling getEntryTerms() per entry.
 const tagEntryIds = [
 	...(featuredPost ? [featuredPost.data.id] : []),
 	...gridPosts.map((p) => p.data.id),
