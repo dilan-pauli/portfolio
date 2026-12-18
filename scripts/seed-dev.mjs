@@ -15,7 +15,7 @@ const images = ["identity.webp", "rayhawk-logo.png", "ipfusion-logo.jpeg", "port
 
 mkdirSync(outDir, { recursive: true });
 for (const image of images) {
-	copyFileSync(resolve(root, "public/assets", image), resolve(outDir, image));
+	copyFileSync(resolve(import.meta.dirname, "fixtures", image), resolve(outDir, image));
 }
 
 let keyCounter = 0;
