@@ -1,9 +1,13 @@
+import { mkdirSync } from "node:fs";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
 import { Features } from "lightningcss";
+
+// SQLite does not create missing parent directories.
+mkdirSync("./data", { recursive: true });
 
 export default defineConfig({
 	site: "https://dilanpauli.com",
