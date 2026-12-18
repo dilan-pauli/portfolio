@@ -34,7 +34,20 @@
 	--color-brand: light-dark(#005607, #75f661);
 	--color-brand-hover: light-dark(#003d05, #9cf88d);
 	--color-on-brand: light-dark(#ffffff, #0a0a0a);
+	/* Text input edges: 3:1 against the canvas and surface (WCAG 1.4.11) */
+	--color-control-border: light-dark(#8f8f8f, #666666);
+	--color-control-border-hover: var(--color-muted);
 	--font-size-subtitle: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
+}
+
+/* Chrome < 123 and Safari < 17.5 drop light-dark() declarations; keep the light values. */
+@supports not (color: light-dark(#000, #fff)) {
+	:root {
+		--color-brand: #005607;
+		--color-brand-hover: #003d05;
+		--color-on-brand: #ffffff;
+		--color-control-border: #8f8f8f;
+	}
 }
 
 /* Readers copy from code samples: show `=>` as typed, not as an arrow glyph. */

@@ -18,6 +18,7 @@ colors:
   rule: "#e5e5e5"
   rule-subtle: "#efefef"
   rule-strong: "#d4d4d4"
+  control-edge: "#8f8f8f"
   night-canvas: "#0a0a0a"
   night-surface: "#141414"
   night-fill: "#1f1f1f"
@@ -27,6 +28,7 @@ colors:
   night-muted: "#8f8f8f"
   night-rule: "#262626"
   night-rule-strong: "#3a3a3a"
+  night-control-edge: "#666666"
 typography:
   display:
     fontFamily: "Inter, sans-serif"
@@ -85,6 +87,7 @@ typography:
     fontWeight: 400
     lineHeight: 1.6
 rounded:
+  mark: "3px"
   sm: "6px"
   base: "8px"
   lg: "12px"
@@ -177,7 +180,7 @@ A drafting palette: neutral greys from canvas to ink, plus one signal colour tha
 - **Surface** (#ffffff / night #141414): cards, inputs, menus, the current nav pill.
 - **Fill** (#f2f2f2 / night #1f1f1f): inline code, code blocks, nav hover, image backgrounds while loading. **Fill Strong** (#e8e8e8 / night #2a2a2a): hovered chips, code filename bars.
 - **Ink** (#171717 / night #ededed): headings, strong text, primary copy. **Ink Secondary** (#525252 / night #a3a3a3): leads, excerpts, nav links. **Muted** (#6b6b6b / night #8f8f8f): meta text, dates, eyebrow labels.
-- **Rule** (#e5e5e5 / night #262626): frame rails and band dividers. **Rule Subtle** (#efefef): dividers inside cards. **Rule Strong** (#d4d4d4 / night #3a3a3a): crosshairs, input and chip hover outlines, blockquote bar.
+- **Rule** (#e5e5e5 / night #262626): frame rails and band dividers. **Rule Subtle** (#efefef): dividers inside cards. **Rule Strong** (#d4d4d4 / night #3a3a3a): crosshairs, chip hover outlines, blockquote bar. **Control Edge** (#8f8f8f / night #666666): text input borders, at 3:1 against canvas and surface so the field stays visible once filled; hover darkens to Muted.
 
 ### Named Rules
 **The One Signal Rule.** Signal Green is the only hue on the site. No second accent, no coloured section backgrounds, no tinted cards; if something needs emphasis it gets weight, size or Signal Green.
@@ -238,7 +241,7 @@ The sheet is flat and ruled; only things that sit on the sheet lift. Post cards,
 
 ## Shapes
 
-Gently rounded objects on a square-ruled sheet. Interactive controls are full pills (999px): buttons, chips, nav links, icon buttons. Inputs and code use 8px; small controls and inline code 6px; media inside cards 12px; the search results panel 14px; cards 18px. Images inside cards carry a 1px inset outline (`--color-media-outline`) so light photos keep an edge.
+Gently rounded objects on a square-ruled sheet. Interactive controls are full pills (999px): buttons, chips, nav links, icon buttons. Inputs and code use 8px; small controls and inline code 6px; highlighted search terms 3px; media inside cards 12px; the search results panel 14px (its 8px items plus the 6px inset, like the cards); cards 18px. Images inside cards carry a 1px inset outline (`--color-media-outline`) so light photos keep an edge.
 
 ### Named Rules
 **The Concentric Corner Rule.** A card's radius equals its inset media radius plus the card padding (18px = 12px + 6px) so corners stay concentric. Change them together.
