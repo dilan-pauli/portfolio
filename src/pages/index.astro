@@ -1,276 +1,194 @@
 ---
-import { getCollection } from "astro:content";
+import {
+	getEmDashCollection,
+	getTermsForEntries,
+	getSiteSettings,
+} from "emdash";
+import Base from "../layouts/Base.astro";
+import PostCard from "../components/PostCard.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
-import BaseLayout from "../layouts/BaseLayout.astro";
+// Limit to what we render (1 featured + 6 grid). The DB does the slicing
+// instead of fetching every post and discarding the tail in JS.
+const POSTS_PER_PAGE = 7;
 
-// Component Imports
-import CallToAction from "../components/CallToAction.astro";
-import Grid from "../components/Grid.astro";
-import Icon from "../components/Icon.astro";
-import Pill from "../components/Pill.astro";
-import PortfolioPreview from "../components/PortfolioPreview.astro";
+const [{ entries: posts, cacheHint }, settings] = await Promise.all([
+	getEmDashCollection("posts", {
+		orderBy: { published_at: "desc" },
+		limit: POSTS_PER_PAGE + 1, // +1 to detect "view all" need
+	}),
+	getSiteSettings(),
+]);
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings);
 
-// Page section components
-import ContactCTA from "../components/ContactCTA.astro";
-import Skills from "../components/Skills.astro";
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-// Content Fetching: List four most recent work projects
-const projects = (await getCollection("work"))
-  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 4);
+// Trim the lookahead post used to detect overflow
+const visiblePosts = posts.slice(0, POSTS_PER_PAGE);
+const hasMorePosts = posts.length > POSTS_PER_PAGE;
 
-// Full Astro Component Syntax:
-// https://docs.astro.build/core-concepts/astro-components/
+// Find the first post with a featured image for the hero
+const featuredPost = visiblePosts.find((p) => p.data.featured_image);
+const featuredIndex = featuredPost ? visiblePosts.indexOf(featuredPost) : -1;
+
+// Get remaining posts (exclude featured if found, limit to 6 for grid)
+const gridPosts = visiblePosts
+	.filter((_, i) => i !== featuredIndex)
+	.slice(0, 6);
+
+// Single batched query for tags across the featured post + grid posts.
+// Avoids the N+1 pattern of calling getEntryTerms() per entry.
+// Bylines are already hydrated on entry.data.bylines by getEmDashCollection.
+const tagEntryIds = [
+	...(featuredPost ? [featuredPost.data.id] : []),
+	...gridPosts.map((p) => p.data.id),
+];
+const tagsByEntry = await getTermsForEntries("posts", tagEntryIds, "tag");
+
+const featuredTags = featuredPost
+	? (tagsByEntry.get(featuredPost.data.id) ?? []).map((t) => ({
+			slug: t.slug,
+			label: t.label,
+		}))
+	: [];
+
+const gridPostsWithTags = gridPosts.map((post) => ({
+	post,
+	tags: (tagsByEntry.get(post.data.id) ?? []).map((t) => ({
+		slug: t.slug,
+		label: t.label,
+	})),
+}));
 ---
 
-<BaseLayout>
-  <div class="stack gap-20 lg:gap-48">
-    <div class="wrapper stack gap-8 lg:gap-20">
-      <header class="hero">
-          <img
-            height="480"
-            width="620"
-            src="/assets/Dilan-Logo.png"
-            alt="Dilan's Sylized Logo"
-            style="min-width: 460px; min-height: 460px; max-width: 460px; max-height: 460;"
-          />
-          <img
-            alt="Dilan Pauli smiling in a black turtle neck shirt and glasses"
-            width="480"
-            height="620"
-            src="/assets/portrait.jpg"
-          />
-          <p class="tagline">
-            Computer Engineer who is currently based in Saskatoon, Saskatchewan,
-            Canada.
-          </p>
-          <div class="roles">
-            <Pill><Icon icon="code" size="1.33em" /> Developer</Pill>
-            <Pill>
-              <Icon icon="brain" size="1.33em" /> Problem Solver
-            </Pill>
-            <Pill><Icon icon="flag" size="1.33em" /> Leader</Pill>
-          </div>
-      </header>
+<Base title={siteTitle} description={siteTagline}>
+	<header class="band intro">
+		<div class="frame home-intro">
+			<div>
+				<p class="eyebrow">Blog</p>
+				<h1 class="intro__title">{siteTitle}</h1>
+				{siteTagline && <p class="intro__subtitle">{siteTagline}</p>}
+			</div>
+			<a
+				href="/rss.xml"
+				type="application/rss+xml"
+				class="btn btn--ghost btn--sm home-intro__rss"
+			>
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M4 11a9 9 0 0 1 9 9"></path>
+					<path d="M4 4a16 16 0 0 1 16 16"></path>
+					<circle cx="5" cy="19" r="1"></circle>
+				</svg>
+				RSS feed
+			</a>
+		</div>
+	</header>
 
-      <Skills />
-    </div>
+	{
+		posts.length === 0 ? (
+			<section class="band section">
+				<div class="frame">
+					<div class="empty-state">
+						<h2 class="empty-state__title">No posts yet</h2>
+						<p class="empty-state__text">
+							Create your first post in the admin panel.
+						</p>
+						<div class="empty-state__actions">
+							<a href="/_emdash/admin/content/posts/new" class="btn">
+								Create a post
+							</a>
+						</div>
+					</div>
+				</div>
+			</section>
+		) : (
+			<>
+				{featuredPost && (
+					<section class="band section">
+						<div class="frame">
+							<PostCard
+								post={featuredPost}
+								tags={featuredTags}
+								variant="feature"
+								headingLevel={2}
+								priority
+							/>
+						</div>
+					</section>
+				)}
 
-    <main class="wrapper stack gap-20 lg:gap-48">
-      <section class="section with-background with-cta">
-        <header class="section-header stack gap-2 lg:gap-4">
-          <h3>Selected Projects</h3>
-          <p>
-            Take a look below at some of the projects I have worked on for previous and current employers over the past few years.
-          </p>
-        </header>
-
-        <div class="gallery">
-          <Grid variant="offset">
-            {
-              projects.map((project) => (
-                <li>
-                  <PortfolioPreview project={project} />
-                </li>
-              ))
-            }
-          </Grid>
-        </div>
-
-        <div class="cta">
-          <CallToAction href="/work/">
-            View All
-            <Icon icon="arrow-right" size="1.2em" />
-          </CallToAction>
-        </div>
-      </section>
-
-      <!-- <section class="section with-background bg-variant">
-        <header class="section-header stack gap-2 lg:gap-4">
-          <h3>Mentions</h3>
-          <p>
-            I have been fortunate enough to recieve praise for my work in
-            several publications. Take a look below to learn more.
-          </p>
-        </header>
-
-        <div class="gallery">
-          <Grid variant="small">
-            {
-              [
-                "Medium",
-                "BuzzFeed",
-                "The Next Web",
-                "awwwards.",
-                "TechCrunch",
-              ].map((brand) => (
-                <li class="mention-card">
-                  <p>{brand}</p>
-                </li>
-              ))
-            }
-          </Grid>
-        </div>
-      </section> -->
-    </main>
-
-    <ContactCTA />
-  </div>
-</BaseLayout>
+				{gridPostsWithTags.length > 0 && (
+					<section class="band section" aria-labelledby="latest-posts">
+						<div class="frame">
+							<div class="section-head">
+								<h2 id="latest-posts" class="section-head__title">
+									Latest posts
+								</h2>
+								{hasMorePosts && (
+									<a href="/posts" class="arrow-link">
+										View all<span class="sr-only"> posts</span>
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.75"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M5 12h14" />
+											<path d="m12 5 7 7-7 7" />
+										</svg>
+									</a>
+								)}
+							</div>
+							<div class="post-grid">
+								{gridPostsWithTags.map(({ post, tags }) => (
+									<PostCard
+										post={post}
+										tags={tags}
+										variant="card"
+										headingLevel={3}
+									/>
+								))}
+							</div>
+						</div>
+					</section>
+				)}
+			</>
+		)
+	}
+</Base>
 
 <style>
-  .hero {
-	font-size: var(--text-lg);
-	text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem 2rem;
-  }
+	.home-intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: var(--spacing-6) var(--spacing-8);
+	}
 
-  .title,
-  .tagline {
-    max-width: 37ch;
-    margin-inline: auto;
-  }
+	/* Lifts the pill from the line box's bottom onto the last line's baseline */
+	.home-intro__rss {
+		margin-block-end: var(--spacing-2);
+	}
 
-  .roles {
-    display: none;
-  }
+	@media (max-width: 720px) {
+		.home-intro {
+			grid-template-columns: minmax(0, 1fr);
+		}
 
-  .hero img {
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 1.5rem;
-  }
-
-  @media (min-width: 65em) {
-    .hero {
-      font-size: var(--text-xl);
-      display: grid;
-      grid-template-columns: 6fr 4fr;
-      padding-inline: 2.5rem;
-      gap: 0.5rem 2rem
-    }
-
-    .tagline {
-      margin-inline: unset;
-    }
-
-    .roles {
-      margin-top: 0.5rem;
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .hero img {
-      aspect-ratio: 5 / 4;
-      border-radius: 2rem;
-      object-fit: cover;
-    }
-  }
-
-  /* ====================================================== */
-
-  .section {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .with-background {
-    position: relative;
-  }
-
-  .with-background::before {
-    --hero-bg: var(--bg-image-subtle-2);
-
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    left: 50%;
-    width: 100vw;
-    aspect-ratio: calc(2.25 / var(--bg-scale));
-    top: 0;
-    transform: translateY(-75%) translateX(-50%);
-    background: url("/assets/backgrounds/noise.png") top center/220px repeat,
-      var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
-      var(--gray-999);
-    background-blend-mode: overlay, normal, normal, normal;
-    mix-blend-mode: var(--bg-blend-mode);
-    z-index: -1;
-  }
-
-  .with-background.bg-variant::before {
-    --hero-bg: var(--bg-image-subtle-1);
-  }
-
-  .section-header {
-    justify-self: center;
-    text-align: center;
-    max-width: 50ch;
-    font-size: var(--text-md);
-    color: var(--gray-300);
-  }
-
-  .section-header h3 {
-    font-size: var(--text-2xl);
-  }
-
-  @media (min-width: 50em) {
-    .section {
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-areas: "header header header header" "gallery gallery gallery gallery";
-      gap: 5rem;
-    }
-
-    .section.with-cta {
-      grid-template-areas: "header header header cta" "gallery gallery gallery gallery";
-    }
-
-    .section-header {
-      grid-area: header;
-      font-size: var(--text-lg);
-    }
-
-    .section-header h3 {
-      font-size: var(--text-4xl);
-    }
-
-    .with-cta .section-header {
-      justify-self: flex-start;
-      text-align: left;
-    }
-
-    .gallery {
-      grid-area: gallery;
-    }
-
-    .cta {
-      grid-area: cta;
-    }
-  }
-
-  /* ====================================================== */
-
-  .mention-card {
-    display: flex;
-    height: 7rem;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid var(--gray-800);
-    border-radius: 1.5rem;
-    color: var(--gray-300);
-    background: var(--gradient-subtle);
-    box-shadow: var(--shadow-sm);
-  }
-
-  @media (min-width: 50em) {
-    .mention-card {
-      border-radius: 1.5rem;
-      height: 9.5rem;
-    }
-  }
+		.home-intro__rss {
+			justify-self: start;
+			margin-block-end: 0;
+		}
+	}
 </style>

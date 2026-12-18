@@ -1,4 +1,62 @@
-import { defineConfig } from 'astro/config';
+import node from "@astrojs/node";
+import react from "@astrojs/react";
+import { defineConfig, fontProviders } from "astro/config";
+import emdash, { local } from "emdash/astro";
+import { sqlite } from "emdash/db";
+import { Features } from "lightningcss";
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+	site: "https://dilanpauli.com",
+	output: "server",
+	adapter: node({
+		mode: "standalone",
+	}),
+	security: {
+		allowedDomains: [
+			{ hostname: "dilanpauli.com", protocol: "https" },
+			{ hostname: "dilanpauli.com", protocol: "http" },
+		],
+	},
+	image: {
+		layout: "constrained",
+		responsiveStyles: true,
+	},
+	vite: {
+		css: {
+			// Keep light-dark() native so the footer theme switcher works in
+			// production. For older browsers, Lightning CSS otherwise rewrites
+			// it into variables that follow only prefers-color-scheme, which the
+			// :root.light / :root.dark color-scheme rules in Base.astro can't
+			// reach. Browsers without light-dark() get the light fallback in
+			// tokens.css.
+			lightningcss: { exclude: Features.LightDark },
+		},
+	},
+	integrations: [
+		react(),
+		emdash({
+			database: sqlite({ url: "file:./data/emdash.db" }),
+			storage: local({
+				directory: "./data/uploads",
+				baseUrl: "/_emdash/api/media/file",
+			}),
+		}),
+	],
+	fonts: [
+		{
+			provider: fontProviders.google(),
+			name: "Inter",
+			cssVariable: "--font-body",
+			weights: [400, 500, 600, 700],
+			fallbacks: ["sans-serif"],
+		},
+		{
+			provider: fontProviders.google(),
+			name: "JetBrains Mono",
+			cssVariable: "--font-mono",
+			weights: [400, 500],
+			fallbacks: ["monospace"],
+		},
+	],
+	devToolbar: { enabled: false },
+});

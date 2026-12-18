@@ -1,0 +1,589 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Dilan Pauli",
+		"description": "Long-form writing on my GitHub projects and career in software engineering",
+		"author": "Dilan Pauli"
+	},
+	"settings": {
+		"title": "Dilan Pauli",
+		"tagline": "Long-form notes on the software I build and the engineering career behind it"
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "Posts",
+			"labelSingular": "Post",
+			"urlPattern": "/posts/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured Image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/pages/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Categories",
+			"labelSingular": "Category",
+			"hierarchical": true,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "projects",
+					"label": "Projects"
+				},
+				{
+					"slug": "career",
+					"label": "Career"
+				}
+			]
+		},
+		{
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "csharp",
+					"label": "C#"
+				},
+				{
+					"slug": "dotnet",
+					"label": ".NET"
+				},
+				{
+					"slug": "python",
+					"label": "Python"
+				},
+				{
+					"slug": "typescript",
+					"label": "TypeScript"
+				},
+				{
+					"slug": "react",
+					"label": "React"
+				},
+				{
+					"slug": "oauth",
+					"label": "OAuth"
+				},
+				{
+					"slug": "machine-learning",
+					"label": "Machine Learning"
+				},
+				{
+					"slug": "computer-vision",
+					"label": "Computer Vision"
+				},
+				{
+					"slug": "aws",
+					"label": "AWS"
+				},
+				{
+					"slug": "leadership",
+					"label": "Leadership"
+				}
+			]
+		}
+	],
+	"bylines": [
+		{
+			"id": "byline-dilan",
+			"slug": "dilan-pauli",
+			"displayName": "Dilan Pauli"
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Home",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Posts",
+					"url": "/posts"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/pages/about"
+				},
+				{
+					"type": "custom",
+					"label": "GitHub",
+					"url": "https://github.com/dilan-pauli"
+				}
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "Sidebar",
+			"description": "Widget area displayed on single post pages",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "Search"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "Categories"
+				},
+				{
+					"type": "component",
+					"componentId": "core:tags",
+					"title": "Tags"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "Recent Posts",
+					"props": {
+						"count": 5,
+						"showDate": true
+					}
+				},
+				{
+					"type": "component",
+					"componentId": "core:archives",
+					"title": "Archives",
+					"props": {
+						"type": "monthly",
+						"limit": 6
+					}
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Footer",
+			"description": "Widget area displayed in the site footer",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "About",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Software engineer (P.Eng.) from Saskatchewan, writing about the projects I build and what I've learned along the way.",
+									"marks": [],
+									"_key": "k0"
+								}
+							],
+							"_key": "k1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2",
+									"href": "https://github.com/dilan-pauli"
+								},
+								{
+									"_type": "link",
+									"_key": "k5",
+									"href": "https://www.linkedin.com/in/dilan-pauli/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"text": "GitHub",
+									"marks": [
+										"k2"
+									],
+									"_key": "k3"
+								},
+								{
+									"_type": "span",
+									"text": " · ",
+									"marks": [],
+									"_key": "k4"
+								},
+								{
+									"_type": "span",
+									"text": "LinkedIn",
+									"marks": [
+										"k5"
+									],
+									"_key": "k6"
+								}
+							],
+							"_key": "k7"
+						}
+					]
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Background",
+									"marks": [],
+									"_key": "k8"
+								}
+							],
+							"_key": "k9"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "I am originally from Humboldt, Saskatchewan, born and raised. My dad got me interested in technology: he helped me build my first Linux computer, and we mounted the parts on my bedroom wall. After being the only person in my high school class to take the online computer science course, I knew I wanted to pursue a career in computing. Computer Engineering at the University of Saskatchewan was the obvious choice.",
+									"marks": [],
+									"_key": "k10"
+								}
+							],
+							"_key": "k11"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "After four years of study I was lucky to get a position at Delco Automation, where I worked on the beginnings of the IPFusion software. I now hold my Professional Engineering designation.",
+									"marks": [],
+									"_key": "k12"
+								}
+							],
+							"_key": "k13"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "I enjoy bike packing in the mountains, 3D printing with my Ender 3 V2, spending time on the lake with my family, video games, and learning how to be a better golfer.",
+									"marks": [],
+									"_key": "k14"
+								}
+							],
+							"_key": "k15"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Education",
+									"marks": [],
+									"_key": "k16"
+								}
+							],
+							"_key": "k17"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Bachelor of Science in Computer Engineering, University of Saskatchewan.",
+									"marks": [],
+									"_key": "k18"
+								}
+							],
+							"_key": "k19"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Skills",
+									"marks": [],
+									"_key": "k20"
+								}
+							],
+							"_key": "k21"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "I specialise in C# and .NET, with the Microsoft MCSD: App Builder and MCSA: Web Developer certifications. I have worked in Python with computer vision and machine learning libraries, and more recently with TypeScript and React for front-end applications.",
+									"marks": [],
+									"_key": "k22"
+								}
+							],
+							"_key": "k23"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Selected work",
+									"marks": [],
+									"_key": "k24"
+								}
+							],
+							"_key": "k25"
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Centralized identity system",
+									"marks": [],
+									"_key": "k26"
+								}
+							],
+							"_key": "k27"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Led a team of developers to unify a portfolio of web apps under an industry-standard OAuth 2.0 identity and entitlement system. React, OAuth, C#.",
+									"marks": [],
+									"_key": "k28"
+								}
+							],
+							"_key": "k29"
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Rayhawk",
+									"marks": [],
+									"_key": "k30"
+								}
+							],
+							"_key": "k31"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Senior developer on an automated rail car opening system that used computer vision and machine learning with an engineered gantry to open and close rail car lids while the cars were moving. Python, ML, CV, AWS.",
+									"marks": [],
+									"_key": "k32"
+								}
+							],
+							"_key": "k33"
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "IPFusion",
+									"marks": [],
+									"_key": "k34"
+								}
+							],
+							"_key": "k35"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Led a team building a Windows desktop application that used touchscreens to control building systems for prisons, hospitals and utilities. C#, XAML, WCF, UI design.",
+									"marks": [],
+									"_key": "k36"
+								}
+							],
+							"_key": "k37"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Elsewhere",
+									"marks": [],
+									"_key": "k38"
+								}
+							],
+							"_key": "k39"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k41",
+									"href": "https://github.com/dilan-pauli"
+								},
+								{
+									"_type": "link",
+									"_key": "k44",
+									"href": "https://www.linkedin.com/in/dilan-pauli/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"text": "Code is on ",
+									"marks": [],
+									"_key": "k40"
+								},
+								{
+									"_type": "span",
+									"text": "GitHub",
+									"marks": [
+										"k41"
+									],
+									"_key": "k42"
+								},
+								{
+									"_type": "span",
+									"text": ", and my work history is on ",
+									"marks": [],
+									"_key": "k43"
+								},
+								{
+									"_type": "span",
+									"text": "LinkedIn",
+									"marks": [
+										"k44"
+									],
+									"_key": "k45"
+								},
+								{
+									"_type": "span",
+									"text": ".",
+									"marks": [],
+									"_key": "k46"
+								}
+							],
+							"_key": "k47"
+						}
+					]
+				}
+			}
+		]
+	}
+}
