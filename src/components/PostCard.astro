@@ -39,10 +39,16 @@ const sizes = {
 }[variant];
 ---
 
-<article class:list={["post", `post--${variant}`]}>
-	<a href={href} class="post__media" tabindex="-1" aria-hidden="true">
-		{
-			post.data.featured_image ? (
+<article
+	class:list={[
+		"post",
+		`post--${variant}`,
+		{ "post--text": !post.data.featured_image },
+	]}
+>
+	{
+		post.data.featured_image && (
+			<a href={href} class="post__media" tabindex="-1" aria-hidden="true">
 				<div class="post__image" {...post.edit.featured_image}>
 					<Image
 						image={post.data.featured_image}
@@ -50,11 +56,9 @@ const sizes = {
 						priority={priority}
 					/>
 				</div>
-			) : (
-				<div class="post__placeholder" />
-			)
-		}
-	</a>
+			</a>
+		)
+	}
 	<div class="post__body">
 		<a href={href} class="post__link" aria-labelledby={titleId}>
 			<span class="post__meta">
@@ -180,18 +184,6 @@ const sizes = {
 		scale: 1.03;
 	}
 
-	.post__placeholder {
-		position: absolute;
-		inset: 0;
-		background-image: radial-gradient(
-			circle,
-			var(--color-border-strong) 1px,
-			transparent 1.5px
-		);
-		background-size: 14px 14px;
-		mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
-	}
-
 	/* Text */
 	.post__body {
 		display: flex;
@@ -299,6 +291,20 @@ const sizes = {
 		padding: 0 var(--spacing-3) var(--spacing-3);
 	}
 
+	/* Without an image the words carry the card: more room, more excerpt */
+	.post--card.post--text .post__link {
+		padding-block-start: var(--spacing-5);
+	}
+
+	.post--card.post--text .post__title {
+		font-size: var(--font-size-xl);
+	}
+
+	.post--card.post--text .post__excerpt {
+		-webkit-line-clamp: 5;
+		font-size: var(--font-size-base);
+	}
+
 	/* Feature: large split card */
 	.post--feature {
 		display: grid;
@@ -377,6 +383,10 @@ const sizes = {
 		border-radius: var(--radius-lg);
 	}
 
+	.post--row.post--text {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
 	.post--row .post__media {
 		grid-column: 2;
 		grid-row: 1;
@@ -404,6 +414,14 @@ const sizes = {
 	.post--row .post__footer {
 		justify-content: flex-start;
 		column-gap: var(--spacing-4);
+	}
+
+	.post--feature.post--text {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.post--feature.post--text .post__body {
+		max-width: 52rem;
 	}
 
 	@media (max-width: 900px) {

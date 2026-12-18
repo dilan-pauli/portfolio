@@ -175,7 +175,7 @@ A drafting palette: neutral greys from canvas to ink, plus one signal colour tha
 ### Neutral
 - **Canvas** (#fafafa / night #0a0a0a): the page sheet behind everything.
 - **Surface** (#ffffff / night #141414): cards, inputs, menus, the current nav pill.
-- **Fill** (#f2f2f2 / night #1f1f1f): inline code, code blocks, nav hover, image placeholders. **Fill Strong** (#e8e8e8 / night #2a2a2a): hovered chips, code filename bars.
+- **Fill** (#f2f2f2 / night #1f1f1f): inline code, code blocks, nav hover, image backgrounds while loading. **Fill Strong** (#e8e8e8 / night #2a2a2a): hovered chips, code filename bars.
 - **Ink** (#171717 / night #ededed): headings, strong text, primary copy. **Ink Secondary** (#525252 / night #a3a3a3): leads, excerpts, nav links. **Muted** (#6b6b6b / night #8f8f8f): meta text, dates, eyebrow labels.
 - **Rule** (#e5e5e5 / night #262626): frame rails and band dividers. **Rule Subtle** (#efefef): dividers inside cards. **Rule Strong** (#d4d4d4 / night #3a3a3a): crosshairs, input and chip hover outlines, blockquote bar.
 
@@ -257,10 +257,13 @@ Tag labels drawn like part callouts: Surface fill, inset 1px Rule outline, full 
 
 ### Cards (Post Card)
 The objects laid on the sheet. Three variants share anatomy (media, meta, title, excerpt, footer with tags and byline):
-- **Card:** Surface, 18px radius, 6px inset padding, Card shadow; media 16:10 with 12px radius and a dotted placeholder when there is no image. Hover lifts to Card Hover, underlines the title and scales the image to 1.03 over 500ms.
-- **Feature:** a split card (1.2fr media at 4:3, 1fr text) used once on the home page.
-- **Row:** a horizontal list entry for the posts archive.
-Meta is 0.8125rem Muted with tabular numbers and trailing dot separators; excerpts clamp to two lines.
+- **Card:** Surface, 18px radius, 6px inset padding, Card shadow; media 16:10 with 12px radius. Hover lifts to Card Hover, underlines the title and scales the image to 1.03 over 500ms.
+- **Feature:** a split card (1.2fr media at 4:3, 1fr text) used once on the home page for the newest post.
+- **Row:** a horizontal list entry for the posts archive, with the thumbnail on the end side.
+
+Most posts will have no featured image, so a post without one gets no media slot at all, never a placeholder (`post--text`). A text card gains top padding, a 1.25rem title and a five-line excerpt at body size; a text row and a text feature run as a single column.
+
+Meta is 0.8125rem Muted with tabular numbers and trailing dot separators; excerpts clamp to two lines unless the card has no image.
 
 ### Navigation
 Header nav links are 0.875rem weight 500 pills in Ink Secondary; hover adds a Fill background, and the current page becomes a Surface pill with a Rule outline and hairline shadow. The brand shows the uploaded logo (32px tall) or a 1.75rem Signal Green monogram tile with the site title beside it.

@@ -29,6 +29,10 @@ Open http://localhost:4321/_emdash/admin and finish the setup wizard, or skip it
 http://localhost:4321/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin.
 The local database and uploads are in `data/` and never sync with production.
 
+To check layouts against sample posts (long and short, with and without images), run
+`node scripts/seed-dev.mjs` with the dev server running. The posts are placeholders and
+only go into the local database.
+
 ## Container image
 
 `.github/workflows/image.yml` typechecks every PR and, on `main`, pushes

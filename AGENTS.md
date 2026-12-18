@@ -50,7 +50,7 @@ A blog with posts, pages, categories, tags, full-text search, and RSS. Designed 
 
 | Page        | Path               | What it shows                                                                                                                  |
 | ----------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Home        | `/`                | Site title and tagline, featured post card (first post with an image), latest posts grid                                       |
+| Home        | `/`                | Site title and tagline, featured card for the newest post, latest posts grid                                                     |
 | All posts   | `/posts`           | Post rows with thumbnails, excerpts, bylines, and tag chips; cursor pagination                                                 |
 | Post detail | `/posts/[slug]`    | Tags, title, excerpt, featured image, then a three-column reading view: meta rail, body, table of contents and sidebar widgets |
 | Search      | `/search`          | Full-text search over posts; matching title terms are highlighted                                                              |
