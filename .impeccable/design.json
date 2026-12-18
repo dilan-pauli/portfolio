@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T21:11:24+00:00",
+  "title": "Design System: Dilan Pauli",
+  "extensions": {
+    "colorMeta": {
+      "signal-green": {
+        "role": "primary",
+        "displayName": "Signal Green",
+        "canonical": "light-dark(#005607, #75f661)",
+        "tonalRamp": [
+          "#0c2a0c",
+          "#003d05",
+          "#005607",
+          "#1f7a1a",
+          "#3fa52e",
+          "#75f661",
+          "#b6fba9",
+          "#e6fee1"
+        ]
+      },
+      "signal-green-night": {
+        "role": "primary",
+        "displayName": "Signal Green (night)",
+        "canonical": "light-dark(#005607, #75f661)",
+        "tonalRamp": [
+          "#0c2a0c",
+          "#003d05",
+          "#005607",
+          "#1f7a1a",
+          "#3fa52e",
+          "#75f661",
+          "#b6fba9",
+          "#e6fee1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "light-dark(#171717, #ededed)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#525252",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#e5e5e5",
+          "#f2f2f2"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "light-dark(#fafafa, #0a0a0a)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#525252",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#e5e5e5",
+          "#f2f2f2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "light-dark(#ffffff, #141414)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#525252",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#e5e5e5",
+          "#f2f2f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "light-dark(#6b6b6b, #8f8f8f)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#525252",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#e5e5e5",
+          "#f2f2f2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "light-dark(#e5e5e5, #262626)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#525252",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#e5e5e5",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles and the home intro."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Article h2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Post card and list titles."
+      },
+      "body-prose": {
+        "displayName": "Body Prose",
+        "purpose": "Article and page body in the 680px column."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono uppercase eyebrows and meta rail labels."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks and inline code."
+      },
+      "feature-title": {
+        "displayName": "Feature Title",
+        "purpose": "Title on the home page feature card."
+      },
+      "body-prose-compact": {
+        "displayName": "Body Prose Compact",
+        "purpose": "Article body below 640px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hairline",
+        "value": "0 1px 2px var(--color-shadow)",
+        "purpose": "Ghost buttons and the current nav pill."
+      },
+      {
+        "name": "card",
+        "value": "0 0 0 1px var(--color-ring), 0 1px 2px var(--color-shadow), 0 4px 12px -4px var(--color-shadow)",
+        "purpose": "Resting post and feature cards."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 0 0 1px var(--color-ring), 0 2px 4px var(--color-shadow), 0 16px 32px -12px var(--color-shadow-strong)",
+        "purpose": "Hovered cards."
+      },
+      {
+        "name": "large",
+        "value": "0 0 0 1px var(--color-ring), 0 16px 40px -12px var(--color-shadow-strong)",
+        "purpose": "Floating panels such as search results."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "All interface transitions."
+      },
+      {
+        "name": "transition-fast",
+        "value": "150ms var(--ease-out)",
+        "purpose": "Colour, outline and press feedback."
+      },
+      {
+        "name": "transition-base",
+        "value": "250ms var(--ease-out)",
+        "purpose": "Card shadow changes."
+      },
+      {
+        "name": "image-zoom",
+        "value": "500ms var(--ease-out)",
+        "purpose": "Card image scale to 1.03 on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "400px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "md",
+        "value": "640px"
+      },
+      {
+        "name": "ml",
+        "value": "720px"
+      },
+      {
+        "name": "lg",
+        "value": "900px"
+      },
+      {
+        "name": "xl",
+        "value": "960px"
+      },
+      {
+        "name": "reading",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Signal Green pill for the main action on a surface.",
+      "html": "<button class=\"ds-btn\">Read the post</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:2.5rem; padding:0.5rem 1.25rem; border:0; border-radius:999px; background:var(--color-brand,#005607); color:var(--color-on-brand,#fff); font-family: var(--font-body, Inter, sans-serif); font-size:0.875rem; font-weight:500; line-height:1; cursor:pointer; transition:background-color 150ms cubic-bezier(0.2,0,0,1), scale 150ms cubic-bezier(0.2,0,0,1); } .ds-btn:hover { background:var(--color-brand-hover,#003d05); } .ds-btn:active { scale:0.96; } .ds-btn:focus-visible { outline:2px solid var(--color-brand,#005607); outline-offset:2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary pill on a white surface with a hairline outline.",
+      "html": "<button class=\"ds-btn-ghost\">All posts</button>",
+      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; min-height:2.5rem; padding:0.5rem 1.25rem; border:0; border-radius:999px; background:var(--color-surface,#fff); color:var(--color-text,#171717); box-shadow:inset 0 0 0 1px var(--color-border,#e5e5e5), 0 1px 2px var(--color-shadow,rgb(0 0 0 / 0.06)); font-family: var(--font-body, Inter, sans-serif); font-size:0.875rem; font-weight:500; line-height:1; cursor:pointer; transition:box-shadow 150ms cubic-bezier(0.2,0,0,1); } .ds-btn-ghost:hover { box-shadow:inset 0 0 0 1px var(--color-border-strong,#d4d4d4), 0 1px 2px var(--color-shadow,rgb(0 0 0 / 0.06)); } .ds-btn-ghost:active { scale:0.96; } .ds-btn-ghost:focus-visible { outline:2px solid var(--color-brand,#005607); outline-offset:2px; }"
+    },
+    {
+      "name": "Tag Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Tag label drawn like a part callout.",
+      "html": "<a class=\"ds-chip\" href=\"#\">NixOS</a>",
+      "css": ".ds-chip { display:inline-block; padding:2px 10px; border-radius:999px; background:var(--color-surface,#fff); box-shadow:inset 0 0 0 1px var(--color-border,#e5e5e5); font-family: var(--font-body, Inter, sans-serif); font-size:0.8125rem; font-weight:500; line-height:1.375rem; color:var(--color-text-secondary,#525252); text-decoration:none; transition:color 150ms cubic-bezier(0.2,0,0,1), box-shadow 150ms cubic-bezier(0.2,0,0,1); } .ds-chip:hover { color:var(--color-text,#171717); box-shadow:inset 0 0 0 1px var(--color-border-strong,#d4d4d4); } .ds-chip:focus-visible { outline:2px solid var(--color-brand,#005607); outline-offset:2px; } .ds-chip:active { color:var(--color-text,#171717); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header nav pills; the current page is a lifted surface pill.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Home</a><a href=\"#\" aria-current=\"page\">Posts</a><a href=\"#\">About</a></nav>",
+      "css": ".ds-nav { display:flex; gap:2px; } .ds-nav a { padding:6px 12px; border-radius:999px; font-family: var(--font-body, Inter, sans-serif); font-size:0.875rem; font-weight:500; color:var(--color-text-secondary,#525252); text-decoration:none; transition:color 150ms cubic-bezier(0.2,0,0,1), background-color 150ms cubic-bezier(0.2,0,0,1); } .ds-nav a:hover { color:var(--color-text,#171717); background:var(--color-fill,#f2f2f2); } .ds-nav a:active { background:var(--color-fill-strong,#e8e8e8); } .ds-nav a:focus-visible { outline:2px solid var(--color-brand,#005607); outline-offset:2px; } .ds-nav a[aria-current] { color:var(--color-text,#171717); background:var(--color-surface,#fff); box-shadow:inset 0 0 0 1px var(--color-border,#e5e5e5), 0 1px 2px var(--color-shadow,rgb(0 0 0 / 0.06)); }"
+    },
+    {
+      "name": "Post Card",
+      "kind": "card",
+      "refersTo": "card-post",
+      "description": "Lifted white card with concentric inset media.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card__media\"></span><span class=\"ds-card__body\"><span class=\"ds-card__meta\">Dec 18, 2026 · 8 min read</span><span class=\"ds-card__title\">Running a blog on a NixOS homelab</span><span class=\"ds-card__excerpt\">Traefik, Cloudflare origin pulls and a SQLite-backed CMS in one container.</span></span></a>",
+      "css": ".ds-card { display:flex; flex-direction:column; max-width:340px; padding:6px; border-radius:18px; background:var(--color-surface,#fff); color:inherit; text-decoration:none; box-shadow:0 0 0 1px var(--color-ring,rgb(0 0 0 / 0.07)), 0 1px 2px var(--color-shadow,rgb(0 0 0 / 0.06)), 0 4px 12px -4px var(--color-shadow,rgb(0 0 0 / 0.06)); transition:box-shadow 250ms cubic-bezier(0.2,0,0,1); font-family: var(--font-body, Inter, sans-serif); } .ds-card:hover { box-shadow:0 0 0 1px var(--color-ring,rgb(0 0 0 / 0.07)), 0 2px 4px var(--color-shadow,rgb(0 0 0 / 0.06)), 0 16px 32px -12px var(--color-shadow-strong,rgb(0 0 0 / 0.12)); } .ds-card:focus-visible { outline:2px solid var(--color-brand,#005607); outline-offset:3px; } .ds-card:active { scale:0.995; } .ds-card__media { display:block; aspect-ratio:16/10; border-radius:12px; background:var(--color-fill,#f2f2f2) radial-gradient(circle, var(--color-border-strong,#d4d4d4) 1px, transparent 1.5px) 0 0/14px 14px; } .ds-card__body { display:flex; flex-direction:column; gap:0.5rem; padding:1rem 0.75rem; } .ds-card__meta { font-size:0.8125rem; color:var(--color-muted,#6b6b6b); font-variant-numeric:tabular-nums; } .ds-card__title { font-size:1.125rem; font-weight:600; line-height:1.3; letter-spacing:-0.02em; color:var(--color-text,#171717); text-decoration:underline 1px transparent; text-underline-offset:0.18em; } .ds-card:hover .ds-card__title { text-decoration-color:currentColor; } .ds-card__excerpt { font-size:0.875rem; line-height:1.5; color:var(--color-text-secondary,#525252); }"
+    },
+    {
+      "name": "Eyebrow Label",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Mono uppercase label naming a section or meta field.",
+      "html": "<span class=\"ds-eyebrow\">Projects</span>",
+      "css": ".ds-eyebrow { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size:0.75rem; font-weight:500; line-height:1.3; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted,#6b6b6b); }"
+    },
+    {
+      "name": "Inline Code",
+      "kind": "custom",
+      "refersTo": "code-inline",
+      "description": "Code spans inside article prose.",
+      "html": "<p class=\"ds-p\">Run <code class=\"ds-code\">nh os build .</code> before merging.</p>",
+      "css": ".ds-p { font-family: var(--font-body, Inter, sans-serif); font-size:1.125rem; line-height:1.75; color:color-mix(in srgb, var(--color-text,#171717) 82%, var(--color-bg,#fafafa)); } .ds-code { padding:0.15em 0.35em; border-radius:6px; background:var(--color-fill,#f2f2f2); color:var(--color-text,#171717); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size:0.85em; }"
+    },
+    {
+      "name": "Frame Band with Crosshairs",
+      "kind": "custom",
+      "refersTo": "frame-band",
+      "description": "Signature drafting-sheet structure: rails, a band rule and crosshair registration marks.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-band\"><span class=\"ds-eyebrow2\">Latest posts</span></div></div>",
+      "css": ".ds-sheet { position:relative; padding:0 24px; background:var(--color-bg,#fafafa); } .ds-sheet::before { content:''; position:absolute; inset:0 24px; border-inline:1px solid var(--color-border,#e5e5e5); pointer-events:none; } .ds-band { position:relative; margin-top:24px; padding:32px 24px; border-top:1px solid var(--color-border,#e5e5e5); } .ds-band::before, .ds-band::after { content:''; position:absolute; top:-5px; width:9px; height:9px; background:linear-gradient(var(--color-border-strong,#d4d4d4),var(--color-border-strong,#d4d4d4)) center/1px 100% no-repeat, linear-gradient(var(--color-border-strong,#d4d4d4),var(--color-border-strong,#d4d4d4)) center/100% 1px no-repeat; } .ds-band::before { left:-4px; } .ds-band::after { right:-4px; } .ds-eyebrow2 { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted,#6b6b6b); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drafting Sheet",
+    "overview": "Every page is a sheet from an engineering drawing set. Two hairline rails run the full height of the viewport like a drawing border, and wherever a section rule crosses them a small crosshair sits like a registration mark. Content is laid onto that sheet with the discipline of a drawing: a fixed frame, ruled bands, labelled parts in small mono capitals, and nothing decorative that the work does not need.\n\nThe sheet is neutral (an off-white canvas with white surfaces and near-black ink, inverted in dark mode) so that the writing, code and diagrams carry the colour and the meaning. One signal colour, Signal Green, marks what is live and actionable: links, buttons, focus. Depth is reserved for the post cards that sit on the sheet; the sheet itself stays flat and ruled.\n\nThe reading view is the most deliberate part of the drawing: a meta rail, a 680px text column and a rail for the table of contents and widgets, because long technical posts are the product.",
+    "keyCharacteristics": [
+      "Full-height frame rails with crosshair registration marks where band rules meet them.",
+      "A neutral grey sheet with a single accent, Signal Green.",
+      "Inter for everything readable; JetBrains Mono only for code and uppercase labels, never as a kicker above a title.",
+      "Hierarchy carried by size, weight and tight tracking, never by novelty faces.",
+      "Lifted white cards with concentric corners; flat, hairline-ruled page structure.",
+      "Light and dark from one set of `light-dark()` tokens, switchable in the footer."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Signal Green is the only hue on the site. No second accent, no coloured section backgrounds, no tinted cards; if something needs emphasis it gets weight, size or Signal Green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Prose Ink Rule",
+        "body": "Article body text is ink mixed 82% into the canvas (`--prose-color`) so long reads are softer than headings; headings, bold text and links inside prose use full ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight, Not Face, Rule",
+        "body": "Hierarchy comes from size, weight (400 body, 600 headings and display) and tight tracking. Do not introduce a display face for headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Label Rule",
+        "body": "JetBrains Mono is for code and uppercase labels only, never body copy, headings or buttons. A label names a group of content; it never sits above a page title as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The 600 Ceiling Rule",
+        "body": "Inter loads 400, 500 and 600 only. Bold text, headings and display all top out at 600.",
+        "section": "typography"
+      },
+      {
+        "name": "The Frame Rule",
+        "body": "Never break the frame. New sections are `.band` elements with their content in a `.frame`, so rules meet the rails at the crosshairs.",
+        "section": "layout"
+      },
+      {
+        "name": "The Reading Column Rule",
+        "body": "Article text never exceeds the 680px column, and the three-column reading view is not flattened on desktop.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lifted Card Rule",
+        "body": "Elevation belongs to cards and floating panels only. Bands, headers, footers and the reading column stay flat and are separated by hairlines.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Concentric Corner Rule",
+        "body": "A card's radius equals its inset media radius plus the card padding (18px = 12px + 6px) so corners stay concentric. Change them together.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** override tokens in `src/styles/theme.css`; leave `tokens.css` and `Base.astro` as the defaults.",
+      "**Do** define colours with `light-dark(<light>, <dark>)` so each token carries both modes.",
+      "**Do** set `--color-brand`, `--color-brand-hover` and `--color-on-brand` together whenever the signal colour changes.",
+      "**Do** put every new full-width section in a `.band` with a `.frame` inside.",
+      "**Do** use the mono uppercase `.eyebrow` (0.75rem, tracking 0.08em, Muted) to label meta fields and footer or rail groups.",
+      "**Do** keep article text in the 680px column at 1.125rem with line-height 1.75, stepping to 1.0625rem and 1.7 below 640px.",
+      "**Do** keep card and media radii concentric (18px card, 12px media, 6px padding)."
+    ],
+    "donts": [
+      "**Don't** add a second accent colour or coloured section backgrounds; Signal Green is the only hue.",
+      "**Don't** replace Inter with a display sans such as Bebas or Anton; headings rely on weight and size.",
+      "**Don't** use JetBrains Mono for body copy, headings or buttons.",
+      "**Don't** put an eyebrow or kicker label above a page title; the title's lead line carries any context.",
+      "**Don't** set type below 0.75rem or heavier than 600.",
+      "**Don't** break the frame or let content cross the rails.",
+      "**Don't** collapse the article rails on desktop.",
+      "**Don't** add shadows to bands, the header or the reading column; only cards and floating panels lift.",
+      "**Don't** fill pages with stock blog copy or several identical placeholder posts."
+    ]
+  }
+}

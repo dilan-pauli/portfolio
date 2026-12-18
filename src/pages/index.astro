@@ -1,276 +1,325 @@
 ---
-import { getCollection } from "astro:content";
+import {
+	getEmDashCollection,
+	getTermsForEntries,
+	getSiteSettings,
+} from "emdash";
+import Base from "../layouts/Base.astro";
+import PostCard from "../components/PostCard.astro";
+import { getRevision } from "../utils/build-info";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
-import BaseLayout from "../layouts/BaseLayout.astro";
+// 1 featured + 6 in the grid
+const POSTS_PER_PAGE = 7;
 
-// Component Imports
-import CallToAction from "../components/CallToAction.astro";
-import Grid from "../components/Grid.astro";
-import Icon from "../components/Icon.astro";
-import Pill from "../components/Pill.astro";
-import PortfolioPreview from "../components/PortfolioPreview.astro";
+const [{ entries: posts, cacheHint }, settings] = await Promise.all([
+	getEmDashCollection("posts", {
+		orderBy: { published_at: "desc" },
+		limit: POSTS_PER_PAGE + 1, // +1 to detect "view all" need
+	}),
+	getSiteSettings(),
+]);
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings);
+const revision = getRevision();
 
-// Page section components
-import ContactCTA from "../components/ContactCTA.astro";
-import Skills from "../components/Skills.astro";
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-// Content Fetching: List four most recent work projects
-const projects = (await getCollection("work"))
-  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 4);
+// Trim the lookahead post used to detect overflow
+const visiblePosts = posts.slice(0, POSTS_PER_PAGE);
+const hasMorePosts = posts.length > POSTS_PER_PAGE;
 
-// Full Astro Component Syntax:
-// https://docs.astro.build/core-concepts/astro-components/
+const [featuredPost, ...gridPosts] = visiblePosts;
+
+const tagEntryIds = [
+	...(featuredPost ? [featuredPost.data.id] : []),
+	...gridPosts.map((p) => p.data.id),
+];
+const tagsByEntry = await getTermsForEntries("posts", tagEntryIds, "tag");
+
+const featuredTags = featuredPost
+	? (tagsByEntry.get(featuredPost.data.id) ?? []).map((t) => ({
+			slug: t.slug,
+			label: t.label,
+		}))
+	: [];
+
+const gridPostsWithTags = gridPosts.map((post) => ({
+	post,
+	tags: (tagsByEntry.get(post.data.id) ?? []).map((t) => ({
+		slug: t.slug,
+		label: t.label,
+	})),
+}));
 ---
 
-<BaseLayout>
-  <div class="stack gap-20 lg:gap-48">
-    <div class="wrapper stack gap-8 lg:gap-20">
-      <header class="hero">
-          <img
-            height="480"
-            width="620"
-            src="/assets/Dilan-Logo.png"
-            alt="Dilan's Sylized Logo"
-            style="min-width: 460px; min-height: 460px; max-width: 460px; max-height: 460;"
-          />
-          <img
-            alt="Dilan Pauli smiling in a black turtle neck shirt and glasses"
-            width="480"
-            height="620"
-            src="/assets/portrait.jpg"
-          />
-          <p class="tagline">
-            Computer Engineer who is currently based in Saskatoon, Saskatchewan,
-            Canada.
-          </p>
-          <div class="roles">
-            <Pill><Icon icon="code" size="1.33em" /> Developer</Pill>
-            <Pill>
-              <Icon icon="brain" size="1.33em" /> Problem Solver
-            </Pill>
-            <Pill><Icon icon="flag" size="1.33em" /> Leader</Pill>
-          </div>
-      </header>
+<Base title={siteTitle} description={siteTagline}>
+	<header class="band intro">
+		<div class="frame home-intro">
+			<h1 class="intro__title home-intro__headline">
+				{siteTagline || siteTitle}
+			</h1>
+			<dl class="title-block">
+				{
+					revision && (
+						<div class="title-block__cell">
+							<dt class="eyebrow">Rev</dt>
+							<dd>
+								<a
+									href={revision.url}
+									class="title-block__value title-block__rev"
+									aria-label={`Revision ${revision.short}, view the commit on GitHub`}
+								>
+									{revision.short}
+								</a>
+							</dd>
+						</div>
+					)
+				}
+				<div class="title-block__cell">
+					<dt class="eyebrow">Feed</dt>
+					<dd>
+						<a
+							href="/rss.xml"
+							type="application/rss+xml"
+							class="title-block__value"
+						>
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.75"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M4 11a9 9 0 0 1 9 9" />
+								<path d="M4 4a16 16 0 0 1 16 16" />
+								<circle cx="5" cy="19" r="1" />
+							</svg>
+							RSS
+						</a>
+					</dd>
+				</div>
+			</dl>
+		</div>
+	</header>
 
-      <Skills />
-    </div>
+	{
+		posts.length === 0 ? (
+			<section class="band section" aria-labelledby="home-empty-title">
+				<div class="frame home-empty">
+					<div class="home-empty__head">
+						<h2 id="home-empty-title" class="home-empty__title">
+							No posts yet
+						</h2>
+						<p class="home-empty__text">
+							This is where I publish write-ups of my GitHub projects and
+							notes from my engineering career. Follow the{" "}
+							<a href="/rss.xml" type="application/rss+xml">RSS feed</a> to
+							get the first one.
+						</p>
+					</div>
+					<dl class="home-empty__topics">
+						<div class="home-empty__topic">
+							<dt class="eyebrow">Projects</dt>
+							<dd>
+								How the systems in my repositories were built, the
+								trade-offs, and what I would change.
+							</dd>
+						</div>
+						<div class="home-empty__topic">
+							<dt class="eyebrow">Career</dt>
+							<dd>
+								Roles, leadership and lessons from industrial and
+								enterprise software.
+							</dd>
+						</div>
+					</dl>
+					<div class="home-empty__actions">
+						<a href="/pages/about" class="btn">About me</a>
+						<a href="https://github.com/dilan-pauli" class="btn btn--ghost">
+							GitHub
+						</a>
+					</div>
+				</div>
+			</section>
+		) : (
+			<>
+				{featuredPost && (
+					<section class="band section">
+						<div class="frame">
+							<PostCard
+								post={featuredPost}
+								tags={featuredTags}
+								variant="feature"
+								headingLevel={2}
+								priority
+							/>
+						</div>
+					</section>
+				)}
 
-    <main class="wrapper stack gap-20 lg:gap-48">
-      <section class="section with-background with-cta">
-        <header class="section-header stack gap-2 lg:gap-4">
-          <h3>Selected Projects</h3>
-          <p>
-            Take a look below at some of the projects I have worked on for previous and current employers over the past few years.
-          </p>
-        </header>
-
-        <div class="gallery">
-          <Grid variant="offset">
-            {
-              projects.map((project) => (
-                <li>
-                  <PortfolioPreview project={project} />
-                </li>
-              ))
-            }
-          </Grid>
-        </div>
-
-        <div class="cta">
-          <CallToAction href="/work/">
-            View All
-            <Icon icon="arrow-right" size="1.2em" />
-          </CallToAction>
-        </div>
-      </section>
-
-      <!-- <section class="section with-background bg-variant">
-        <header class="section-header stack gap-2 lg:gap-4">
-          <h3>Mentions</h3>
-          <p>
-            I have been fortunate enough to recieve praise for my work in
-            several publications. Take a look below to learn more.
-          </p>
-        </header>
-
-        <div class="gallery">
-          <Grid variant="small">
-            {
-              [
-                "Medium",
-                "BuzzFeed",
-                "The Next Web",
-                "awwwards.",
-                "TechCrunch",
-              ].map((brand) => (
-                <li class="mention-card">
-                  <p>{brand}</p>
-                </li>
-              ))
-            }
-          </Grid>
-        </div>
-      </section> -->
-    </main>
-
-    <ContactCTA />
-  </div>
-</BaseLayout>
+				{gridPostsWithTags.length > 0 && (
+					<section class="band section" aria-labelledby="latest-posts">
+						<div class="frame">
+							<div class="section-head">
+								<h2 id="latest-posts" class="section-head__title">
+									Latest posts
+								</h2>
+								{hasMorePosts && (
+									<a href="/posts" class="arrow-link">
+										View all<span class="sr-only"> posts</span>
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.75"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M5 12h14" />
+											<path d="m12 5 7 7-7 7" />
+										</svg>
+									</a>
+								)}
+							</div>
+							<div class="post-grid">
+								{gridPostsWithTags.map(({ post, tags }) => (
+									<PostCard
+										post={post}
+										tags={tags}
+										variant="card"
+										headingLevel={3}
+									/>
+								))}
+							</div>
+						</div>
+					</section>
+				)}
+			</>
+		)
+	}
+</Base>
 
 <style>
-  .hero {
-	font-size: var(--text-lg);
-	text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem 2rem;
-  }
+	.home-intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: var(--spacing-6) var(--spacing-8);
+	}
 
-  .title,
-  .tagline {
-    max-width: 37ch;
-    margin-inline: auto;
-  }
+	/* The header already names the site; the home headline says what it is about */
+	.home-intro__headline {
+		max-width: 24ch;
+		line-height: var(--leading-tight);
+	}
 
-  .roles {
-    display: none;
-  }
+	/* A drawing's title block: ruled cells in the sheet's corner, square like the frame */
+	.title-block {
+		display: grid;
+		grid-auto-columns: minmax(6.5rem, auto);
+		grid-auto-flow: column;
+		margin-block-end: var(--spacing-2);
+		border: 1px solid var(--color-border-strong);
+	}
 
-  .hero img {
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 1.5rem;
-  }
+	.title-block__cell {
+		display: grid;
+		gap: var(--spacing-1);
+		padding: var(--spacing-2) var(--spacing-3) var(--spacing-3);
+	}
 
-  @media (min-width: 65em) {
-    .hero {
-      font-size: var(--text-xl);
-      display: grid;
-      grid-template-columns: 6fr 4fr;
-      padding-inline: 2.5rem;
-      gap: 0.5rem 2rem
-    }
+	.title-block__cell + .title-block__cell {
+		border-inline-start: 1px solid var(--color-border-strong);
+	}
 
-    .tagline {
-      margin-inline: unset;
-    }
+	.title-block__value {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-2);
+		min-height: 24px;
+		font-size: var(--font-size-sm);
+		font-weight: 500;
+		color: var(--color-text);
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.2em;
+		transition: text-decoration-color var(--transition-fast);
+	}
 
-    .roles {
-      margin-top: 0.5rem;
-      display: flex;
-      gap: 0.5rem;
-    }
+	.title-block__value:hover {
+		text-decoration-color: currentColor;
+	}
 
-    .hero img {
-      aspect-ratio: 5 / 4;
-      border-radius: 2rem;
-      object-fit: cover;
-    }
-  }
+	.title-block__value svg {
+		width: 14px;
+		height: 14px;
+		color: var(--color-muted);
+	}
 
-  /* ====================================================== */
+	.title-block__rev {
+		font-family: var(--font-mono);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.02em;
+	}
 
-  .section {
-    display: grid;
-    gap: 2rem;
-  }
+	@media (max-width: 720px) {
+		.home-intro {
+			grid-template-columns: minmax(0, 1fr);
+		}
 
-  .with-background {
-    position: relative;
-  }
+		.title-block {
+			justify-self: start;
+			margin-block-end: 0;
+		}
+	}
 
-  .with-background::before {
-    --hero-bg: var(--bg-image-subtle-2);
+	.home-empty {
+		display: grid;
+		gap: var(--spacing-6);
+		justify-items: start;
+	}
 
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    left: 50%;
-    width: 100vw;
-    aspect-ratio: calc(2.25 / var(--bg-scale));
-    top: 0;
-    transform: translateY(-75%) translateX(-50%);
-    background: url("/assets/backgrounds/noise.png") top center/220px repeat,
-      var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
-      var(--gray-999);
-    background-blend-mode: overlay, normal, normal, normal;
-    mix-blend-mode: var(--bg-blend-mode);
-    z-index: -1;
-  }
+	.home-empty__title {
+		font-size: var(--font-size-2xl);
+	}
 
-  .with-background.bg-variant::before {
-    --hero-bg: var(--bg-image-subtle-1);
-  }
+	.home-empty__head {
+		display: grid;
+		gap: var(--spacing-3);
+	}
 
-  .section-header {
-    justify-self: center;
-    text-align: center;
-    max-width: 50ch;
-    font-size: var(--text-md);
-    color: var(--gray-300);
-  }
+	.home-empty__text {
+		max-width: 60ch;
+		font-size: var(--font-size-lg);
+		color: var(--color-text-secondary);
+	}
 
-  .section-header h3 {
-    font-size: var(--text-2xl);
-  }
+	.home-empty__topics {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: var(--spacing-4) var(--spacing-8);
+		width: 100%;
+		max-width: 52rem;
+		margin-block: var(--spacing-2);
+	}
 
-  @media (min-width: 50em) {
-    .section {
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-areas: "header header header header" "gallery gallery gallery gallery";
-      gap: 5rem;
-    }
+	.home-empty__topic {
+		display: grid;
+		gap: var(--spacing-2);
+		padding-block-start: var(--spacing-4);
+		border-block-start: 1px solid var(--color-border);
+	}
 
-    .section.with-cta {
-      grid-template-areas: "header header header cta" "gallery gallery gallery gallery";
-    }
+	.home-empty__topic dd {
+		color: var(--color-text-secondary);
+	}
 
-    .section-header {
-      grid-area: header;
-      font-size: var(--text-lg);
-    }
-
-    .section-header h3 {
-      font-size: var(--text-4xl);
-    }
-
-    .with-cta .section-header {
-      justify-self: flex-start;
-      text-align: left;
-    }
-
-    .gallery {
-      grid-area: gallery;
-    }
-
-    .cta {
-      grid-area: cta;
-    }
-  }
-
-  /* ====================================================== */
-
-  .mention-card {
-    display: flex;
-    height: 7rem;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid var(--gray-800);
-    border-radius: 1.5rem;
-    color: var(--gray-300);
-    background: var(--gradient-subtle);
-    box-shadow: var(--shadow-sm);
-  }
-
-  @media (min-width: 50em) {
-    .mention-card {
-      border-radius: 1.5rem;
-      height: 9.5rem;
-    }
-  }
+	.home-empty__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-3);
+	}
 </style>
