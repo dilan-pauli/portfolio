@@ -166,7 +166,7 @@ The reading view is the most deliberate part of the drawing: a meta rail, a 680p
 A drafting palette: neutral greys from canvas to ink, plus one signal colour that means "act here".
 
 ### Primary
-- **Signal Green** (#005607 light, #75f661 night): links, primary buttons, the site monogram, focus outlines and the brand ring (`--color-brand`, 15% mix for `--color-brand-ring`). Hover deepens in light mode (#003d05) and brightens at night (#9cf88d).
+- **Signal Green** (#005607 light, #75f661 night): links, primary buttons, the site mark, focus outlines and the brand ring (`--color-brand`, 15% mix for `--color-brand-ring`). Hover deepens in light mode (#003d05) and brightens at night (#9cf88d).
 - **On Signal** (#ffffff light, #0a0a0a night): text and icons placed on Signal Green.
 
 ### Neutral
@@ -266,7 +266,7 @@ Meta is 0.8125rem Muted with tabular numbers and trailing dot separators; excerp
 The home intro's corner carries a drawing title block instead of a loose button: square cells ruled with 1px Rule Strong (square because it belongs to the sheet, not to the objects on it), each a Mono label over a 0.875rem weight-500 value. **Rev** shows the short commit hash of the running build in JetBrains Mono, linked to that commit on GitHub; it comes from the `GIT_SHA` build argument and is left out when the build has none, as in local dev. **Feed** links the RSS feed. Values underline on hover. Below 720px the block drops under the headline, start-aligned. Add a cell only for a fact the build or site can state truthfully; never decorative metadata.
 
 ### Navigation
-Header nav links are 0.875rem weight 500 pills in Ink Secondary; hover adds a Fill background, and the current page becomes a Surface pill with a Rule outline and hairline shadow. The brand shows the uploaded logo (32px tall) or a 1.75rem Signal Green monogram tile with the site title beside it.
+Header nav links are 0.875rem weight 500 pills in Ink Secondary; hover adds a Fill background, and the current page becomes a Surface pill with a Rule outline and hairline shadow. The brand shows the uploaded logo (32px tall) or a 1.75rem Signal Green tile carrying the site mark, a clock signal (one square-wave period in on-brand ink), with the site title beside it. The favicon is the same mark (`public/favicon.svg`, `src/components/BrandMark.astro`).
 
 ### Inputs (Header Search)
 Surface field with a Rule outline that strengthens to Rule Strong on hover; on focus the border turns Muted and a 3px Signal Green ring (`--color-brand-ring`) appears. A mono `kbd` hint hides once the field has focus or text. Results float in a 14px-radius panel with the Large shadow.
