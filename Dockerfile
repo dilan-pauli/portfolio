@@ -21,6 +21,9 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./
 RUN mkdir -p data && chown node:node data
+# Last, so a new commit doesn't invalidate the cached layers above.
+ARG GIT_SHA=""
+ENV GIT_SHA=$GIT_SHA
 USER node
 VOLUME /app/data
 EXPOSE 4321
