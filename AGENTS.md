@@ -27,6 +27,7 @@ Agent skills are in `.agents/skills/`. Load them when working on specific tasks:
 - **building-emdash-site** -- Querying content, rendering Portable Text, schema design, seed files, site features (menus, widgets, search, SEO, comments, bylines). Start here.
 - **creating-plugins** -- Building EmDash plugins with hooks, storage, admin UI, API routes, and Portable Text block types.
 - **emdash-cli** -- CLI commands for content management, seeding, type generation, and visual editing flow.
+- **featured-image** -- Post featured images in the house ink-drawing style: the fixed fal style prompt and settings, and `attach.sh` to upload and attach one without publishing.
 
 ## Documentation
 
