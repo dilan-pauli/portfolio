@@ -13,3 +13,5 @@ minimumReleaseAgeExclude:
   - emdash
   - "@emdash-cms/*"
 blockExoticSubdeps: true
+patchedDependencies:
+  '@emdash-cms/plugin-atproto@0.2.6': patches/@emdash-cms__plugin-atproto@0.2.6.patch
